@@ -580,6 +580,23 @@ test(mutates_modules_that_export_the_same_name) :-
     forall(( get_dict(_, R.files, F), member(M, F.mutants) ),
            assertion(M.status == "Killed")).
 
+%   A mutant whose tests only pass because an earlier mutant left a
+%   global variable behind in the same worker is still killed: a
+%   survivor from a used worker is run again on a fresh one. tidy/0's
+%   test is the slowest, so its mutants run first.
+
+test(survivor_is_confirmed_on_a_fresh_worker) :-
+    new_dir(Dir),
+    write_in(Dir, 'src/m.pl', ":- module(m, [check/1, tidy/0]).\ncheck(X) :- X > 0.\ntidy :- nb_setval(m_skip, true), nb_setval(m_skip, false).\n"),
+    write_in(Dir, 'test/m.plt', ":- use_module('../src/m').\n:- begin_tests(m).\ntest(tidy) :- sleep(0.3), tidy, nb_getval(m_skip, false).\ntest(check) :- ( nb_current(m_skip, true) -> true ; check(1), \\+ check(0) ).\n:- end_tests(m).\n"),
+    write_in(Dir, 'mutalog.config.pl', "mutate([\"src/*.pl\"]).\nconcurrency(1).\noperators([goal_true, compare]).\n"),
+    mutalog(Dir, [run, '--reporters', json], _, _),
+    json_report(Dir, R),
+    findall(Id-S, ( member(M, R.files.'src/m.pl'.mutants), Id = M.id, S = M.status ), All),
+    assertion(memberchk("src/m.pl:3:34:goal_true:1"-"Killed", All)),
+    forall(( member(Id-S, All), sub_string(Id, 0, _, _, "src/m.pl:2:") ),
+           assertion(S == "Killed")).
+
 %   A mutant that drops the clause a test needs is killed, even after
 %   earlier mutants of the same predicate ran in the same worker.
 

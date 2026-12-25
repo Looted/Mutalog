@@ -1458,3 +1458,26 @@ symbols:
         target: TEST-e2e-mutates-goals-inside-meta-arguments
       - type: implements
         target: REQ-meta-argument-goals-mutated
+  - id: SYM-test-e2e-survivor-is-confirmed-on-a-fresh-worker
+    title: survivor_is_confirmed_on_a_fresh_worker
+    status: active
+    sourceFile: test/test_e2e.plt
+    origin:
+      kind: agent
+      recorded_at: 2026-12-25T13:33:34.494Z
+    relationships:
+      - type: executable_for
+        target: TEST-e2e-survivor-is-confirmed-on-a-fresh-worker
+  - id: SYM-run-confirm
+    title: confirm
+    status: active
+    sourceFile: prolog/mutalog/run.pl
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      recorded_at: 2026-12-25T13:33:39.781Z
+    relationships:
+      - type: covered_by
+        target: TEST-e2e-survivor-is-confirmed-on-a-fresh-worker
+      - type: implements
+        target: REQ-survivors-confirmed-on-fresh-worker

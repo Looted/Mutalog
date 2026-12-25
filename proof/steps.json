@@ -703,5 +703,15 @@
         "e2e:mutates_goals_inside_meta_arguments"
       ]
     ]
+  },
+  {
+    "test_id": "TEST-e2e-survivor-is-confirmed-on-a-fresh-worker",
+    "steps": [
+      [
+        "swipl",
+        "test/run.pl",
+        "e2e:survivor_is_confirmed_on_a_fresh_worker"
+      ]
+    ]
   }
 ]

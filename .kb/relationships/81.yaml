@@ -13,3 +13,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-6570c87f7ce9
+  - type: implements
+    from: SYM-run-confirm
+    to: REQ-survivors-confirmed-on-fresh-worker
+    created_at: 2026-12-25T13:33:39.909Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-28d34e2a78e6
+  - type: covered_by
+    from: SYM-run-confirm
+    to: TEST-e2e-survivor-is-confirmed-on-a-fresh-worker
+    created_at: 2026-12-25T13:33:39.914Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ccfabce53df7
