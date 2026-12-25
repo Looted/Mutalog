@@ -1,0 +1,29 @@
+relationships:
+  - id: rel-827003517d00
+    type: constrains
+    from: REQ-survivors-confirmed-on-fresh-worker
+    to: FACT-SUBJECT-842AE39639CD1681
+    created_at: "2026-12-25T13:33:38.308Z"
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+  - type: requires_property
+    from: REQ-survivors-confirmed-on-fresh-worker
+    to: FACT-PROP-C110D6F39A41F093
+    created_at: 2026-12-25T13:33:38.308Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b0a9061aabf8
+  - type: specified_by
+    from: REQ-survivors-confirmed-on-fresh-worker
+    to: SCEN-survivors-are-confirmed-on-a-fresh-worker
+    created_at: 2026-12-25T13:33:38.320Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b19aa4d6ec64
+  - type: specified_by
+    from: REQ-survivors-confirmed-on-fresh-worker
+    to: SCEN-refuse-state-left-by-an-earlier-mutant-hides-a-kill
+    created_at: 2026-12-25T13:33:38.323Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ea4aca1a93b3

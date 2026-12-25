@@ -494,6 +494,65 @@ test(pool_thread_in_main_thread) :-
                          'src/p.pl:4:3:literal:1'-survived,
                          'src/p.pl:4:3:literal:2'-survived ]).
 
+%   The second mutant passes its test only because the first left a
+%   global variable set in the worker; it is run again on a fresh worker
+%   and killed there. Run from the main thread so coverage records it.
+
+test(survivor_confirmed_on_fresh_worker) :-
+    tmp_project(Dir, "check(X) :- X > 0.\ntidy :- nb_setval(p_skip, true), nb_setval(p_skip, false).\np(_).\n",
+                ":- use_module('../src/p').\n:- begin_tests(c).\ntest(tidy) :- p:tidy, nb_getval(p_skip, false).\ntest(check) :- ( nb_current(p_skip, true) -> true ; p:check(1), \\+ p:check(0) ).\n:- end_tests(c).\n"),
+    mutalog_dry_run(Dir, [operators([goal_true, compare])], dry(_, [file(_, Ms, _)], _, Ctx, _)),
+    once(( member(Leak, Ms), get_dict(id, Leak, 'src/p.pl:3:34:goal_true:1') )),
+    once(( member(Cmp, Ms), get_dict(id, Cmp, 'src/p.pl:2:13:compare:1') )),
+    message_queue_create(JQ),
+    message_queue_create(RQ),
+    thread_send_message(JQ, job(1, Leak, [c:tidy], 5000)),
+    thread_send_message(JQ, job(2, Cmp, [c:check], 5000)),
+    thread_send_message(JQ, done),
+    mutalog_run:pool_thread(settings(Ctx, 0, 0), JQ, RQ),
+    findall(I-S, ( between(1, 2, _),
+                   thread_get_message(RQ, done(I, r(_, S, _, _, _)), [timeout(0)]) ), Rs0),
+    msort(Rs0, Rs),
+    message_queue_destroy(JQ),
+    message_queue_destroy(RQ),
+    assertion(Rs == [1-killed, 2-killed]).
+
+%   Only a survivor on a used worker is run again: not a survivor on a
+%   fresh worker, and not a killed mutant. Each test run appends a line
+%   to a file, so the reruns can be counted.
+
+test(only_used_worker_survivors_rerun) :-
+    tmp_project(Dir, "extra(X) :- X > 5.\ncheck(X) :- X > 0.\np(_).\n", ""),
+    directory_file_path(Dir, runs, Runs),
+    format(string(Tests),
+           ":- use_module('../src/p').\n:- begin_tests(c).\ntest(extra) :- log(e), p:extra(10).\ntest(check) :- log(c), p:check(1), \\+ p:check(0).\n:- end_tests(c).\nlog(T) :- setup_call_cleanup(open(~q, append, S), format(S, '~~w~~n', [T]), close(S)).\n",
+           [Runs]),
+    directory_file_path(Dir, 'test/p.plt', TestFile),
+    write_file(TestFile, Tests),
+    mutalog_dry_run(Dir, [operators([goal_true, compare])], dry(_, [file(_, Ms, _)], _, Ctx, _)),
+    delete_file(Runs),
+    once(( member(Ge, Ms), get_dict(id, Ge, 'src/p.pl:2:13:compare:1') )),
+    once(( member(Gt, Ms), get_dict(id, Gt, 'src/p.pl:2:13:goal_true:1') )),
+    once(( member(Ck, Ms), get_dict(id, Ck, 'src/p.pl:3:13:compare:1') )),
+    message_queue_create(JQ),
+    message_queue_create(RQ),
+    thread_send_message(JQ, job(1, Ge, [c:extra], 5000)),
+    thread_send_message(JQ, job(2, Ck, [c:check], 5000)),
+    thread_send_message(JQ, job(3, Gt, [c:extra], 5000)),
+    thread_send_message(JQ, done),
+    mutalog_run:pool_thread(settings(Ctx, 0, 0), JQ, RQ),
+    findall(I-S, ( between(1, 3, _),
+                   thread_get_message(RQ, done(I, r(_, S, _, _, _)), [timeout(0)]) ), Rs0),
+    msort(Rs0, Rs),
+    message_queue_destroy(JQ),
+    message_queue_destroy(RQ),
+    read_file_to_string(Runs, Log, []),
+    split_string(Log, "\n", "", Lines0),
+    exclude(==(""), Lines0, Lines),
+    msort(Lines, Sorted),
+    assertion(Rs == [1-survived, 2-killed, 3-survived]),
+    assertion(Sorted == ["c", "e", "e", "e"]).
+
 %   No test enters the code, so there is nothing for the pool to run.
 
 test(nothing_covered) :-

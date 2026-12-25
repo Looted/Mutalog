@@ -414,10 +414,29 @@ pool_loop(Settings, JQ, RQ, W0, Used0) :-
     ;   Msg = job(I, M, Tests, LimitMs),
         Settings = settings(Ctx, Retries, Reuse),
         recycle(Ctx, Reuse, W0, Used0, W1, Used1),
-        attempt(Ctx, M, Tests, LimitMs, Retries, W1, W, Status, KilledBy, Ms),
+        attempt(Ctx, M, Tests, LimitMs, Retries, W1, W2, Status0, KilledBy0, Ms0),
+        confirm(Ctx, M, Tests, LimitMs, Retries, Used1,
+                r(W2, Status0, KilledBy0, Ms0), r(W, Status, KilledBy, Ms)),
         thread_send_message(RQ, done(I, r(M, Status, KilledBy, Ms, Tests))),
         Used is Used1 + 1,
         pool_loop(Settings, JQ, RQ, W, Used)
+    ).
+
+%   A mutant that survived on a worker that had already run another
+%   mutant is run again on a fresh worker, and that result stands. An
+%   earlier mutant can leave state behind that no reload undoes (a
+%   global variable, a flag, a library loaded into module system), and
+%   that state can make the tests pass. A survivor from a fresh worker
+%   is final.
+
+confirm(Ctx, M, Tests, LimitMs, Retries, Used, R0, R) :-
+    R0 = r(W0, Status0, _, _),
+    (   Status0 == survived,
+        Used > 0
+    ->  replace_worker(Ctx, W0, W1),
+        attempt(Ctx, M, Tests, LimitMs, Retries, W1, W, Status, KilledBy, Ms),
+        R = r(W, Status, KilledBy, Ms)
+    ;   R = R0
     ).
 
 %   With `worker_reuse(N)`, N > 0, a worker is replaced after N
