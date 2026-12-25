@@ -284,6 +284,33 @@ test(never_mutates_directives_dcg_or_tests) :-
     assertion(Lines \== []),
     assertion(forall(member(L, Lines), L =:= 4)).
 
+%   A goal hidden in a meta argument is mutated as a goal and its mutant
+%   is run: under Var^ in setof/3, in a built-in's goal argument, in a
+%   lambda body and in an argument the file declares with meta_predicate.
+
+test(mutates_goals_inside_meta_arguments) :-
+    new_dir(Dir),
+    write_in(Dir, 'src/m.pl', ":- module(m, [evens/2, doubled/2, locked/2, positive_twice/2]).\n:- meta_predicate twice(0, -).\nevens(L, E) :- setof(X, Y^(member(X-Y, L), 0 =:= X mod 2), E).\ndoubled(L, D) :- maplist([X, Y]>>(Y is X * 2), L, D).\nlocked(X, Y) :- with_mutex(m, Y is X + 1).\npositive_twice(N, C) :- twice(N > 0, C).\ntwice(G, N) :- findall(x, (G ; G), L), length(L, N).\n"),
+    write_in(Dir, 'test/m.plt', ":- use_module('../src/m').\n:- begin_tests(m).\ntest(evens) :- evens([1-a, 2-b, 4-c], E), E == [2, 4].\ntest(doubled) :- doubled([1, 2], D), D == [2, 4].\ntest(locked) :- locked(1, Y), Y == 2.\ntest(twice) :- positive_twice(1, C), C == 2.\n:- end_tests(m).\n"),
+    write_in(Dir, 'mutalog.config.pl', "mutate([\"src/*.pl\"]).\nconcurrency(1).\noperators([goal_fail]).\n"),
+    mutalog(Dir, [list, '--format', json], 0, Out),
+    atom_json_dict(Out, J, [value_string_as(string)]),
+    json_mutants(J, Ms),
+    Hidden = ["member(X-Y, L)", "0 =:= X mod 2", "Y is X * 2", "Y is X + 1", "N > 0"],
+    findall(O-Id, ( member(M, Ms), field(original, M, O), memberchk(O, Hidden),
+                    field(id, M, Id) ), Found),
+    pairs_keys(Found, Os),
+    msort(Os, Sorted),
+    msort(Hidden, Want),
+    assertion(Sorted == Want),
+    mutalog(Dir, [run, '--reporters', json], 0, _),
+    json_report(Dir, R),
+    forall(member(_-Id, Found),
+           ( member(F, R.files.'src/m.pl'.mutants), F.id == Id
+           ->  assertion(F.status == "Killed")
+           ;   assertion(Id == reported)
+           )).
+
 test(reads_custom_operators_and_syntax) :-
     fixtures_list('custom_ops.pl', [arith, compare, unify, negate, goal_true, literal], Ms),
     assertion(Ms \== []),

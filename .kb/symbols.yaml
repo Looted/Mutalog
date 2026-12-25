@@ -1435,3 +1435,26 @@ symbols:
         target: REQ-AUTO-A94EF4A2296AFF54
       - type: covered_by
         target: TEST-e2e-hard-limit-stops-a-swallowed-time-limit
+  - id: SYM-test-e2e-mutates-goals-inside-meta-arguments
+    title: mutates_goals_inside_meta_arguments
+    status: active
+    sourceFile: test/test_e2e.plt
+    origin:
+      kind: agent
+      recorded_at: 2026-12-25T01:12:29.932Z
+    relationships:
+      - type: executable_for
+        target: TEST-e2e-mutates-goals-inside-meta-arguments
+  - id: SYM-generate-arg-kind
+    title: arg_kind
+    status: active
+    sourceFile: prolog/mutalog/generate.pl
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      recorded_at: 2026-12-25T01:12:38.858Z
+    relationships:
+      - type: covered_by
+        target: TEST-e2e-mutates-goals-inside-meta-arguments
+      - type: implements
+        target: REQ-meta-argument-goals-mutated

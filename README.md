@@ -144,6 +144,8 @@ In the reports a score at or above `high` shows green, at or above `low` amber, 
 | `clause_drop` | Removes one clause of a multi-clause predicate | the second of `p(a). p(b).` |
 | `literal` | Numbers (`0` to `1`, `N` to `N+1` and `-N`), strings (to and from `""`), `true` and `false`, `[]` to `[_]` | `limit(10)` to `limit(11)` |
 
+Goals are mutated wherever they are written: in the body, and inside the goal arguments of meta-predicates. That covers every built-in that declares a goal argument (`findall/3`, `forall/2`, `with_mutex/2`, `catch_with_backtrace/3` and so on), the goal under `Var^` in `setof/3`, `bagof/3` and `aggregate/3`, common library meta-predicates such as `aggregate_all/3`, `limit/2` and `call_with_time_limit/2`, lambda bodies (`[X]>>Goal`, `\X^Goal`, `Free/Lambda`) passed to `maplist`, `foldl`, `include`, `exclude`, `partition` and `convlist`, and the goal arguments of the file's own `:- meta_predicate` declarations.
+
 Directives, DCG rules, CHR rules and anything inside `begin_tests`/`end_tests` are never mutated.
 
 Operators are clauses of the multifile hooks `mutalog:operator/2` and `mutalog:mutate/4`, so a project can add its own; see `prolog/mutalog/operators.pl`.

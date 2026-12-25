@@ -693,5 +693,15 @@
         "e2e:pack_needs_only_swi_prolog"
       ]
     ]
+  },
+  {
+    "test_id": "TEST-e2e-mutates-goals-inside-meta-arguments",
+    "steps": [
+      [
+        "swipl",
+        "test/run.pl",
+        "e2e:mutates_goals_inside_meta_arguments"
+      ]
+    ]
   }
 ]

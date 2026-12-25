@@ -1,0 +1,15 @@
+relationships:
+  - id: rel-1b2926f37c91
+    type: verified_by
+    from: SCEN-refuse-goals-hidden-in-meta-arguments-escape-mutation
+    to: TEST-e2e-mutates-goals-inside-meta-arguments
+    created_at: "2026-12-25T01:12:34.203Z"
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+  - type: assumes
+    from: SCEN-refuse-goals-hidden-in-meta-arguments-escape-mutation
+    to: FACT-NEG-META-ARGUMENT-GOALS
+    created_at: 2026-12-25T01:12:34.204Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-bfd000ad1f08

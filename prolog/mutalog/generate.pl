@@ -25,6 +25,7 @@ what a worker asserts in place of the original.
 :- use_module(library(lists)).
 :- use_module(library(apply)).
 :- use_module(library(pairs)).
+:- use_module(library(prolog_code), [comma_list/2]).
 :- use_module(reader).
 :- use_module(operators).
 
@@ -33,6 +34,8 @@ what a worker asserts in place of the original.
 source_mutants(Source, RelFile, Ops, Mutants) :-
     Source = source(_, Text, _, Clauses, OpModule),
     b_setval(mutalog_op_module, OpModule),
+    declared_meta_specs(Clauses, Specs),
+    b_setval(mutalog_meta_specs, Specs),
     predicate_counts(Clauses, Counts),
     findall(M,
             ( member(C, Clauses),
@@ -353,6 +356,50 @@ body_site(Text, G, Pos0, Path, Pri0, Flags, Site) :-
 rest_flags(Flags0, Flags) :-
     exclude(==(first_goal), Flags0, Flags).
 
+%   The goal of setof/3, bagof/3 and aggregate/3 may be written
+%   Var^Goal, any number of times over.
+
+caret_site(Text, G, Pos0, Path, Pri0, Flags, Site) :-
+    strip_parens(Pos0, Pri0, Pos, Pri),
+    (   compound(G),
+        compound_name_arguments(G, ^, [_, G1])
+    ->  arg(5, Pos, [_, GP]),
+        append(Path, [2], Path1),
+        slot_priority(Text, G, Pos, 2, Pri1),
+        caret_site(Text, G1, GP, Path1, Pri1, Flags, Site)
+    ;   body_site(Text, G, Pos, Path, Pri, Flags, Site)
+    ).
+
+%   A lambda in a closure argument, Params>>Body, Free/Lambda or
+%   \X^Body, has a body that is a goal. lambda_part/4 names, for each
+%   form, the argument that holds the rest of the lambda and what it is.
+%   A closure that is not a lambda is plain data.
+
+lambda_form(L) :-
+    compound(L),
+    compound_name_arity(L, Name, Arity),
+    lambda_part(Name, Arity, _, _).
+
+lambda_part(>>, 2, 2, goal).
+lambda_part(\,  1, 1, caret).
+lambda_part(/,  2, 2, lambda).
+
+lambda_site(Text, L, Pos0, Path, Pri0, Flags, Site) :-
+    strip_parens(Pos0, Pri0, Pos, _),
+    compound_name_arity(L, Name, Arity),
+    lambda_part(Name, Arity, I, Kind),
+    arg(I, L, A),
+    arg(5, Pos, ArgPos),
+    nth1(I, ArgPos, AP),
+    append(Path, [I], PathI),
+    slot_priority(Text, L, Pos, I, PriI),
+    (   Kind == goal
+    ->  body_site(Text, A, AP, PathI, PriI, Flags, Site)
+    ;   Kind == caret
+    ->  caret_site(Text, A, AP, PathI, PriI, Flags, Site)
+    ;   lambda_site(Text, A, AP, PathI, PriI, Flags, Site)
+    ).
+
 cond_site(C, Pos0, Path, Pri0, Flags, Site) :-
     strip_parens(Pos0, Pri0, Pos, Pri),
     nonvar(C),
@@ -370,6 +417,11 @@ goal_site(Text, G, Pos, Path, Pri, Flags, Site) :-
         arg_kind(G, I, Kind),
         (   Kind == goal
         ->  body_site(Text, A, AP, PathI, PriI, Flags1, Site)
+        ;   Kind == caret
+        ->  caret_site(Text, A, AP, PathI, PriI, Flags1, Site)
+        ;   Kind == closure,
+            lambda_form(A)
+        ->  lambda_site(Text, A, AP, PathI, PriI, Flags1, Site)
         ;   Kind == arith
         ->  arith_site(Text, A, AP, PathI, PriI, Site)
         ;   data_site(Text, A, AP, PathI, PriI, Site)
@@ -378,42 +430,102 @@ goal_site(Text, G, Pos, Path, Pri, Flags, Site) :-
 
 %!  arg_kind(+Goal, +I, -Kind) is det.
 %
-%   Whether argument I of Goal is a goal, an arithmetic expression or
-%   plain data.
+%   Whether argument I of Goal is a goal, a goal under `Var^` (`caret`),
+%   a closure that may be a lambda, an arithmetic expression or plain
+%   data. Meta arguments come from, in order, the `meta_predicate`
+%   declarations of the file being mutated, the table of library
+%   meta-predicates below and the declarations of the built-ins.
 
 arg_kind(G, I, Kind) :-
     functor(G, Name, Arity),
-    (   meta_goal_arg(Name, Arity, I)
-    ->  Kind = goal
+    (   meta_arg_kind(Name, Arity, I, Kind0)
+    ->  Kind = Kind0
     ;   arith_goal(Name, Arity, I)
     ->  Kind = arith
     ;   Kind = data
     ).
 
-meta_goal_arg(\+, 1, 1).
+meta_arg_kind(Name, Arity, I, Kind) :-
+    (   declared_meta_spec(Name, Arity, Head)
+    ->  arg(I, Head, Spec),
+        spec_kind(Spec, Kind)
+    ;   meta_goal_arg(Name, Arity, I)
+    ->  Kind = goal
+    ;   library_meta_arg(Name, Arity, I, Kind)
+    ->  true
+    ;   builtin_meta_spec(Name, Arity, Head)
+    ->  arg(I, Head, Spec),
+        spec_kind(Spec, Kind)
+    ).
+
+%   A meta_predicate argument spec: 0 is a goal, ^ a goal that may be
+%   written Var^Goal, an integer a closure. Others (+, -, ?, :) are data.
+
+spec_kind(0, goal).
+spec_kind(^, caret).
+spec_kind(N, closure) :-
+    integer(N).
+
+declared_meta_spec(Name, Arity, Head) :-
+    nb_current(mutalog_meta_specs, Specs),
+    member(Head, Specs),
+    functor(Head, Name, Arity).
+
+%   Built-ins are looked up in module system only. current_predicate/1
+%   comes first because predicate_property/2 alone would autoload a
+%   library predicate into module system.
+
+builtin_meta_spec(Name, Arity, Head) :-
+    current_predicate(system:Name/Arity),
+    functor(G, Name, Arity),
+    predicate_property(system:G, meta_predicate(Head)).
+
+%!  declared_meta_specs(+Clauses, -Specs) is det.
+%
+%   The heads of every `:- meta_predicate` declaration in the file, so
+%   goals passed to the file's own meta-predicates are mutated as goals.
+
+declared_meta_specs(Clauses, Specs) :-
+    findall(Head,
+            ( member(clause(_, (:- meta_predicate(Decl)), _, _, _, _, _), Clauses),
+              comma_list(Decl, Heads),
+              member(Head0, Heads),
+              strip_module_term(Head0, Head)
+            ),
+            Specs).
+
+%   Goal arguments of library predicates. Built-ins need no entry here:
+%   their declarations are read by builtin_meta_spec/3. call/N is listed
+%   because its declaration makes the first argument a closure, and a
+%   closure name is still worth replacing.
+
 meta_goal_arg(call, _, 1).
-meta_goal_arg(once, 1, 1).
-meta_goal_arg(ignore, 1, 1).
-meta_goal_arg(forall, 2, _).
-meta_goal_arg(findall, 3, 2).
-meta_goal_arg(findall, 4, 2).
 meta_goal_arg(aggregate_all, 3, 2).
 meta_goal_arg(aggregate_all, 4, 3).
-meta_goal_arg(catch, 3, 1).
-meta_goal_arg(catch, 3, 3).
-meta_goal_arg(setup_call_cleanup, 3, _).
-meta_goal_arg(call_cleanup, 2, _).
-meta_goal_arg(with_output_to, 2, 2).
 meta_goal_arg(limit, 2, 2).
 meta_goal_arg(offset, 2, 2).
 meta_goal_arg(order_by, 2, 2).
 meta_goal_arg(distinct, 1, 1).
 meta_goal_arg(distinct, 2, 2).
 meta_goal_arg(call_with_time_limit, 2, 2).
-meta_goal_arg(call_with_depth_limit, 3, 1).
-meta_goal_arg(call_with_inference_limit, 3, 1).
-meta_goal_arg(snapshot, 1, 1).
-meta_goal_arg(transaction, 1, 1).
+meta_goal_arg(foreach, 2, _).
+meta_goal_arg(rdf_transaction, _, 1).
+
+%   Other meta arguments of library predicates: the goal under Var^ in
+%   aggregate/3,4, and the closure of library(apply) predicates, which
+%   may be a library(yall) lambda.
+
+library_meta_arg(aggregate, 3, 2, caret).
+library_meta_arg(aggregate, 4, 3, caret).
+library_meta_arg(Name, _, 1, closure) :-
+    closure_predicate(Name).
+
+closure_predicate(maplist).
+closure_predicate(foldl).
+closure_predicate(include).
+closure_predicate(exclude).
+closure_predicate(partition).
+closure_predicate(convlist).
 
 arith_goal(is, 2, 2).
 arith_goal(Op, 2, _) :-
