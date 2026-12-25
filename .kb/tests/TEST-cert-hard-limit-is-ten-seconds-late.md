@@ -23,17 +23,17 @@ id: TEST-cert-hard-limit-is-ten-seconds-late
 type: test
 proof_receipts:
   - version: kibi.proof-receipt.v2
-    receipt_id: PR-f33de60d46343f0b330c7367
+    receipt_id: PR-245af514b075d857e3f08add
     test_id: TEST-cert-hard-limit-is-ten-seconds-late
     scope: integration
     outcome: passed
-    code_snapshot: 23bcc253a2089877cd058749886a6e6f3c4556754edc6e2d369be531204238b3
+    code_snapshot: b181f25f7491fffa2ecf01be2851c46f0a872d49fb7c0910f5a67ecbe04ff844
     environment_hash: 0cc9b1056827c082ba7fde13e12a6fc34fc4f1aaab90a190610d3107646ae956
-    started_at: '2026-12-25T02:36:30.432Z'
-    finished_at: '2026-12-25T02:37:12.825Z'
-    artifact_digest: bd9427648dbf36bed4fbce12055a2cdb034d4d55a8a84133092e081daaff1049
+    started_at: '2026-12-25T13:33:48.640Z'
+    finished_at: '2026-12-25T13:34:35.785Z'
+    artifact_digest: 3de50ecebab77393d69ce7d8e5356708cf8ab0ec324ff9f3ad72962176956685
     contract_hash: 86f88207e35d1891962a351ea411f55398a14499e32fe5a11887475d2369fa34
-    binding_hash: 9ca533ef4863f83e4d440306c92e5b012fda4568c2a3f853ecef9eec1d6baa21
+    binding_hash: 66620cec2b8f0ede953e420d8f50fe7953df4f158e148e8152dcf8eb338dcd3f
     fingerprint: a7a22411833fc1d4322594e28240c23969391b416dfcc1999c27bbbd70b73ee9
     fingerprint_components:
       contract: 86f88207e35d1891962a351ea411f55398a14499e32fe5a11887475d2369fa34
