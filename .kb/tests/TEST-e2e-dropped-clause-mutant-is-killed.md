@@ -17,17 +17,17 @@ id: TEST-e2e-dropped-clause-mutant-is-killed
 type: test
 proof_receipts:
   - version: kibi.proof-receipt.v2
-    receipt_id: PR-daad6edf102996c475ab6902
+    receipt_id: PR-52bbbe28a9e8cb67e6a960c1
     test_id: TEST-e2e-dropped-clause-mutant-is-killed
     scope: end_to_end
     outcome: passed
-    code_snapshot: 140859a2b0a37be8bac974684628ee7b4aaafddc7d7326a2d2545b410d985ed5
+    code_snapshot: 23bcc253a2089877cd058749886a6e6f3c4556754edc6e2d369be531204238b3
     environment_hash: 0cc9b1056827c082ba7fde13e12a6fc34fc4f1aaab90a190610d3107646ae956
-    started_at: '2026-12-25T00:52:19.540Z'
-    finished_at: '2026-12-25T00:53:00.523Z'
-    artifact_digest: f19d9b23b3878bae750a95c5d1ab69beca29b200ed96a31dfe73ab7cde5a32ee
+    started_at: '2026-12-25T02:36:30.432Z'
+    finished_at: '2026-12-25T02:37:12.825Z'
+    artifact_digest: bd9427648dbf36bed4fbce12055a2cdb034d4d55a8a84133092e081daaff1049
     contract_hash: be8f247067c23e896313e98cafaf07a778fb2d7c168f6bd659fe4954734a7067
-    binding_hash: 54b6302e76dcfa6843cdaaac3cdaeb24e5365392b4247c62c54348fb5ec7ce37
+    binding_hash: da27c49361b5ec92fb663a45e8ad3fa94914fcd240b1cf0d5a92d31cc44259e2
     fingerprint: 2fe1e89cd5d8c8f69747dd5e992251fbdb1052c9c028a24d9c32471faaafaef7
     fingerprint_components:
       contract: be8f247067c23e896313e98cafaf07a778fb2d7c168f6bd659fe4954734a7067

@@ -17,17 +17,17 @@ id: TEST-e2e-list-check-reports-a-mutant-that-reads-back-differently
 type: test
 proof_receipts:
   - version: kibi.proof-receipt.v2
-    receipt_id: PR-46f95409c87d04aa0a6219a4
+    receipt_id: PR-1cc51937e9cc8dc418a8f845
     test_id: TEST-e2e-list-check-reports-a-mutant-that-reads-back-differently
     scope: end_to_end
     outcome: passed
-    code_snapshot: 140859a2b0a37be8bac974684628ee7b4aaafddc7d7326a2d2545b410d985ed5
+    code_snapshot: 23bcc253a2089877cd058749886a6e6f3c4556754edc6e2d369be531204238b3
     environment_hash: 0cc9b1056827c082ba7fde13e12a6fc34fc4f1aaab90a190610d3107646ae956
-    started_at: '2026-12-25T00:52:19.540Z'
-    finished_at: '2026-12-25T00:53:00.523Z'
-    artifact_digest: f19d9b23b3878bae750a95c5d1ab69beca29b200ed96a31dfe73ab7cde5a32ee
+    started_at: '2026-12-25T02:36:30.432Z'
+    finished_at: '2026-12-25T02:37:12.825Z'
+    artifact_digest: bd9427648dbf36bed4fbce12055a2cdb034d4d55a8a84133092e081daaff1049
     contract_hash: 98d9c7e08d62905c6cb16d6223f205db140cea797a18a8efe6b08143f8197e39
-    binding_hash: defc6f6c8312345c8ec2907555bfc271848035def13127c99cbbec6fcac838ea
+    binding_hash: 2ad5c06521053703be10c60c6e8ad78dafadd49b707cab72aca1e5a177866847
     fingerprint: 66e974066426ab443d571b9278bf71b8e99760fa7c221f6d387fe34be168443b
     fingerprint_components:
       contract: 98d9c7e08d62905c6cb16d6223f205db140cea797a18a8efe6b08143f8197e39

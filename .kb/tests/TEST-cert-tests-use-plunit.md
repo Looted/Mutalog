@@ -29,17 +29,17 @@ id: TEST-cert-tests-use-plunit
 type: test
 proof_receipts:
   - version: kibi.proof-receipt.v2
-    receipt_id: PR-75b11dee30c5bc50398f5dd4
+    receipt_id: PR-9feaec00f2100535ef6f7e7e
     test_id: TEST-cert-tests-use-plunit
     scope: integration
     outcome: passed
-    code_snapshot: 140859a2b0a37be8bac974684628ee7b4aaafddc7d7326a2d2545b410d985ed5
+    code_snapshot: 23bcc253a2089877cd058749886a6e6f3c4556754edc6e2d369be531204238b3
     environment_hash: 0cc9b1056827c082ba7fde13e12a6fc34fc4f1aaab90a190610d3107646ae956
-    started_at: '2026-12-25T00:52:19.540Z'
-    finished_at: '2026-12-25T00:53:00.523Z'
-    artifact_digest: f19d9b23b3878bae750a95c5d1ab69beca29b200ed96a31dfe73ab7cde5a32ee
+    started_at: '2026-12-25T02:36:30.432Z'
+    finished_at: '2026-12-25T02:37:12.825Z'
+    artifact_digest: bd9427648dbf36bed4fbce12055a2cdb034d4d55a8a84133092e081daaff1049
     contract_hash: 7d221ce42ce58411c67138992adbad3a1dfeb42fe85e88aea6948f50f90e4bad
-    binding_hash: ef6a8c16d6c76f3d26039b1b3b3eeb5d137a9d4783c706055ea61e415c952ae8
+    binding_hash: 4df008883ea2925e48779c33cf50a6cf40782102408e370698a906bdba628ecb
     fingerprint: 58cafb18da119b49c3a266758b52e7a4249e1cf3475e8b41f3e35eaee1c2f4ff
     fingerprint_components:
       contract: 7d221ce42ce58411c67138992adbad3a1dfeb42fe85e88aea6948f50f90e4bad
@@ -98,6 +98,7 @@ proof_receipts:
           - library(filesex)
           - library(http/json)
           - library(lists)
+          - library(pairs)
           - library(plunit)
           - library(process)
           - library(readutil)
@@ -111,7 +112,7 @@ proof_receipts:
           - mutalog/run
           - test_e2e.plt
           - test_mutalog.plt
-    certificate_digest: f81ca6a1fb66fcaeb31bbbe75a2a35810e2a18e0cdefc1090eaeebb6fe5a31f9
+    certificate_digest: 57397543ae73b88463f3dd6e24b195608b5c674dc6d1d02a704eec34158fb5e0
     claim_bindings:
       - claim_key: CLAIM-D7ECBE437ACD3ED5
         requirement_id: REQ-AUTO-4CF26847DCD17B68

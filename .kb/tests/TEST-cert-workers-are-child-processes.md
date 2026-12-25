@@ -26,17 +26,17 @@ id: TEST-cert-workers-are-child-processes
 type: test
 proof_receipts:
   - version: kibi.proof-receipt.v2
-    receipt_id: PR-70507d48ef47c03f0d7aa424
+    receipt_id: PR-87ab575ba1b307e110a805ed
     test_id: TEST-cert-workers-are-child-processes
     scope: integration
     outcome: passed
-    code_snapshot: 140859a2b0a37be8bac974684628ee7b4aaafddc7d7326a2d2545b410d985ed5
+    code_snapshot: 23bcc253a2089877cd058749886a6e6f3c4556754edc6e2d369be531204238b3
     environment_hash: 0cc9b1056827c082ba7fde13e12a6fc34fc4f1aaab90a190610d3107646ae956
-    started_at: '2026-12-25T00:52:19.540Z'
-    finished_at: '2026-12-25T00:53:00.523Z'
-    artifact_digest: f19d9b23b3878bae750a95c5d1ab69beca29b200ed96a31dfe73ab7cde5a32ee
+    started_at: '2026-12-25T02:36:30.432Z'
+    finished_at: '2026-12-25T02:37:12.825Z'
+    artifact_digest: bd9427648dbf36bed4fbce12055a2cdb034d4d55a8a84133092e081daaff1049
     contract_hash: 23b79ffb86827ea3c3c767b8b4d51547a3867f9576406af5b3e02ea5ca183ca5
-    binding_hash: 996b1f4f48730b9d69956c9547602b8e0848527e4aeecdfc0eca1af94e8cd036
+    binding_hash: 674ff4ecefe501917384cbe04d4c3569b6d2b31852f51304c08a0b17768a1eb9
     fingerprint: 4ec5a82e3d1a4536f9ed8d2c3f7fe5a2822378bc101396b5ce3e3ca34a32f38a
     fingerprint_components:
       contract: 23b79ffb86827ea3c3c767b8b4d51547a3867f9576406af5b3e02ea5ca183ca5

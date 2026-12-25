@@ -17,17 +17,17 @@ id: TEST-e2e-crash-is-isolated-in-a-worker-process
 type: test
 proof_receipts:
   - version: kibi.proof-receipt.v2
-    receipt_id: PR-879e32f5b84b360f489812c4
+    receipt_id: PR-46b7d38d9f84f2b1d2440a63
     test_id: TEST-e2e-crash-is-isolated-in-a-worker-process
     scope: end_to_end
     outcome: passed
-    code_snapshot: 140859a2b0a37be8bac974684628ee7b4aaafddc7d7326a2d2545b410d985ed5
+    code_snapshot: 23bcc253a2089877cd058749886a6e6f3c4556754edc6e2d369be531204238b3
     environment_hash: 0cc9b1056827c082ba7fde13e12a6fc34fc4f1aaab90a190610d3107646ae956
-    started_at: '2026-12-25T00:52:19.540Z'
-    finished_at: '2026-12-25T00:53:00.523Z'
-    artifact_digest: f19d9b23b3878bae750a95c5d1ab69beca29b200ed96a31dfe73ab7cde5a32ee
+    started_at: '2026-12-25T02:36:30.432Z'
+    finished_at: '2026-12-25T02:37:12.825Z'
+    artifact_digest: bd9427648dbf36bed4fbce12055a2cdb034d4d55a8a84133092e081daaff1049
     contract_hash: 48bd8f61f97e9866aac43eb0a043f7891528bc5ff334634f0a5d659153f75c88
-    binding_hash: 577cb697befd4cd7d89b5d8f293b570804294f53389f0e21d2afea3ab819ee43
+    binding_hash: 179e9c7dbf2c64324233992f4c99c3b1651aa158648725e11c7c36ce8e8df0a0
     fingerprint: 1aa1021af3c63acbae2107386a9fca1f9e235fa443f324c493926b29eaddc487
     fingerprint_components:
       contract: 48bd8f61f97e9866aac43eb0a043f7891528bc5ff334634f0a5d659153f75c88

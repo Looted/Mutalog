@@ -24,17 +24,17 @@ id: TEST-cert-pack-is-named-mutalog
 type: test
 proof_receipts:
   - version: kibi.proof-receipt.v2
-    receipt_id: PR-b580db89651977fabdfba91e
+    receipt_id: PR-1ced314a63131aae6d1331f5
     test_id: TEST-cert-pack-is-named-mutalog
     scope: integration
     outcome: passed
-    code_snapshot: 140859a2b0a37be8bac974684628ee7b4aaafddc7d7326a2d2545b410d985ed5
+    code_snapshot: 23bcc253a2089877cd058749886a6e6f3c4556754edc6e2d369be531204238b3
     environment_hash: 0cc9b1056827c082ba7fde13e12a6fc34fc4f1aaab90a190610d3107646ae956
-    started_at: '2026-12-25T00:52:19.540Z'
-    finished_at: '2026-12-25T00:53:00.523Z'
-    artifact_digest: f19d9b23b3878bae750a95c5d1ab69beca29b200ed96a31dfe73ab7cde5a32ee
+    started_at: '2026-12-25T02:36:30.432Z'
+    finished_at: '2026-12-25T02:37:12.825Z'
+    artifact_digest: bd9427648dbf36bed4fbce12055a2cdb034d4d55a8a84133092e081daaff1049
     contract_hash: f4c69d886909e9c39b976faf8ed7971179d7f041c1afd0a05f883e472816f385
-    binding_hash: fd0f1a9650b3b96241620d5c6b6fd836189d6917e027ce83f61bcb7f098538b0
+    binding_hash: 0ca9f54cec9ea1ff4a38bc8cfa940857c00ea767a35f6918b5647633b7610dca
     fingerprint: 90039339084f6ba4ea50fbeb679b9e7577bee6644bc30f5087886499b8dd037f
     fingerprint_components:
       contract: f4c69d886909e9c39b976faf8ed7971179d7f041c1afd0a05f883e472816f385
