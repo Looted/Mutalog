@@ -13,3 +13,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-467ab3a14513
+  - type: constrains
+    from: REQ-meta-argument-goals-mutated
+    to: FACT-SUBJECT-30C13C0706A11D68
+    created_at: 2026-12-25T01:12:36.308Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-06f895b162a6
+  - type: requires_property
+    from: REQ-meta-argument-goals-mutated
+    to: FACT-PROP-2DE5DAD72D6501BB
+    created_at: 2026-12-25T01:12:36.335Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-47d9576f2c59
+  - type: specified_by
+    from: REQ-meta-argument-goals-mutated
+    to: SCEN-goals-inside-meta-arguments-are-mutated
+    created_at: 2026-12-25T01:12:36.338Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5d4829483aa2
+  - type: specified_by
+    from: REQ-meta-argument-goals-mutated
+    to: SCEN-refuse-goals-hidden-in-meta-arguments-escape-mutation
+    created_at: 2026-12-25T01:12:36.347Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d8006d164819

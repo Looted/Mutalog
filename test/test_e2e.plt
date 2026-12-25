@@ -284,6 +284,33 @@ test(never_mutates_directives_dcg_or_tests) :-
     assertion(Lines \== []),
     assertion(forall(member(L, Lines), L =:= 4)).
 
+%   A goal hidden in a meta argument is mutated as a goal and its mutant
+%   is run: under Var^ in setof/3, in a built-in's goal argument, in a
+%   lambda body and in an argument the file declares with meta_predicate.
+
+test(mutates_goals_inside_meta_arguments) :-
+    new_dir(Dir),
+    write_in(Dir, 'src/m.pl', ":- module(m, [evens/2, doubled/2, locked/2, positive_twice/2]).\n:- meta_predicate twice(0, -).\nevens(L, E) :- setof(X, Y^(member(X-Y, L), 0 =:= X mod 2), E).\ndoubled(L, D) :- maplist([X, Y]>>(Y is X * 2), L, D).\nlocked(X, Y) :- with_mutex(m, Y is X + 1).\npositive_twice(N, C) :- twice(N > 0, C).\ntwice(G, N) :- findall(x, (G ; G), L), length(L, N).\n"),
+    write_in(Dir, 'test/m.plt', ":- use_module('../src/m').\n:- begin_tests(m).\ntest(evens) :- evens([1-a, 2-b, 4-c], E), E == [2, 4].\ntest(doubled) :- doubled([1, 2], D), D == [2, 4].\ntest(locked) :- locked(1, Y), Y == 2.\ntest(twice) :- positive_twice(1, C), C == 2.\n:- end_tests(m).\n"),
+    write_in(Dir, 'mutalog.config.pl', "mutate([\"src/*.pl\"]).\nconcurrency(1).\noperators([goal_fail]).\n"),
+    mutalog(Dir, [list, '--format', json], 0, Out),
+    atom_json_dict(Out, J, [value_string_as(string)]),
+    json_mutants(J, Ms),
+    Hidden = ["member(X-Y, L)", "0 =:= X mod 2", "Y is X * 2", "Y is X + 1", "N > 0"],
+    findall(O-Id, ( member(M, Ms), field(original, M, O), memberchk(O, Hidden),
+                    field(id, M, Id) ), Found),
+    pairs_keys(Found, Os),
+    msort(Os, Sorted),
+    msort(Hidden, Want),
+    assertion(Sorted == Want),
+    mutalog(Dir, [run, '--reporters', json], 0, _),
+    json_report(Dir, R),
+    forall(member(_-Id, Found),
+           ( member(F, R.files.'src/m.pl'.mutants), F.id == Id
+           ->  assertion(F.status == "Killed")
+           ;   assertion(Id == reported)
+           )).
+
 test(reads_custom_operators_and_syntax) :-
     fixtures_list('custom_ops.pl', [arith, compare, unify, negate, goal_true, literal], Ms),
     assertion(Ms \== []),
@@ -552,6 +579,23 @@ test(mutates_modules_that_export_the_same_name) :-
     json_report(Dir, R),
     forall(( get_dict(_, R.files, F), member(M, F.mutants) ),
            assertion(M.status == "Killed")).
+
+%   A mutant whose tests only pass because an earlier mutant left a
+%   global variable behind in the same worker is still killed: a
+%   survivor from a used worker is run again on a fresh one. tidy/0's
+%   test is the slowest, so its mutants run first.
+
+test(survivor_is_confirmed_on_a_fresh_worker) :-
+    new_dir(Dir),
+    write_in(Dir, 'src/m.pl', ":- module(m, [check/1, tidy/0]).\ncheck(X) :- X > 0.\ntidy :- nb_setval(m_skip, true), nb_setval(m_skip, false).\n"),
+    write_in(Dir, 'test/m.plt', ":- use_module('../src/m').\n:- begin_tests(m).\ntest(tidy) :- sleep(0.3), tidy, nb_getval(m_skip, false).\ntest(check) :- ( nb_current(m_skip, true) -> true ; check(1), \\+ check(0) ).\n:- end_tests(m).\n"),
+    write_in(Dir, 'mutalog.config.pl', "mutate([\"src/*.pl\"]).\nconcurrency(1).\noperators([goal_true, compare]).\n"),
+    mutalog(Dir, [run, '--reporters', json], _, _),
+    json_report(Dir, R),
+    findall(Id-S, ( member(M, R.files.'src/m.pl'.mutants), Id = M.id, S = M.status ), All),
+    assertion(memberchk("src/m.pl:3:34:goal_true:1"-"Killed", All)),
+    forall(( member(Id-S, All), sub_string(Id, 0, _, _, "src/m.pl:2:") ),
+           assertion(S == "Killed")).
 
 %   A mutant that drops the clause a test needs is killed, even after
 %   earlier mutants of the same predicate ran in the same worker.

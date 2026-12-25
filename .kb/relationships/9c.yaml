@@ -1,0 +1,8 @@
+relationships:
+  - id: rel-b878542b4398
+    type: executable_for
+    from: SYM-test-e2e-survivor-is-confirmed-on-a-fresh-worker
+    to: TEST-e2e-survivor-is-confirmed-on-a-fresh-worker
+    created_at: "2026-12-25T13:33:34.619Z"
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert

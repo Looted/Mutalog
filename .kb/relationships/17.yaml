@@ -1,0 +1,8 @@
+relationships:
+  - id: rel-81a4df589b57
+    type: verified_by
+    from: SCEN-survivors-are-confirmed-on-a-fresh-worker
+    to: TEST-e2e-survivor-is-confirmed-on-a-fresh-worker
+    created_at: "2026-12-25T13:33:35.950Z"
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert

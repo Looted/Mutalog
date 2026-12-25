@@ -1,0 +1,15 @@
+relationships:
+  - id: rel-d01ee7736afc
+    type: implements
+    from: SYM-generate-arg-kind
+    to: REQ-meta-argument-goals-mutated
+    created_at: "2026-12-25T01:12:39.128Z"
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+  - type: covered_by
+    from: SYM-generate-arg-kind
+    to: TEST-e2e-mutates-goals-inside-meta-arguments
+    created_at: 2026-12-25T01:12:39.128Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e448f1f7d179

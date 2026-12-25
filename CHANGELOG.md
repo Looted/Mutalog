@@ -2,6 +2,42 @@
 
 All notable changes to Mutalog are listed here. Versions follow [Semantic Versioning](https://semver.org/).
 
+## 0.4.0 (2026-12-25)
+
+- Mutate goals inside more meta-predicate arguments. Until now only a
+  fixed list of meta-predicates was searched for goals, so goals passed to
+  others were never mutated. Now Mutalog also mutates:
+
+  - the goal arguments of every built-in that declares one, such as
+    `with_mutex/2`, `thread_signal/2`, `catch_with_backtrace/3`,
+    `findnsols/4`, `freeze/2` and `call_cleanup/3`;
+  - the goal under `Var^` in `setof/3`, `bagof/3` and `aggregate/3,4`;
+  - lambda bodies (`[X]>>Goal`, `\X^Goal`, `Free/Lambda`) passed to
+    `maplist`, `foldl`, `include`, `exclude`, `partition` and `convlist`;
+  - the goal arguments of the mutated file's own `:- meta_predicate`
+    declarations, and `rdf_transaction/1-3`.
+
+  A project's mutant count goes up, and code that was never mutated
+  before can now produce survivors.
+
+- Report a mutant as survived only after it survives on a fresh worker.
+  A worker runs many mutants, and an earlier mutant could leave state
+  behind that reloading the file does not undo, such as a global
+  variable, a flag or a library loaded into module `system`. That state
+  could make a later mutant's tests pass, so the mutant was reported as
+  survived although the tests kill it. A mutant that survives on a worker
+  that has already run another mutant is now run again on a fresh worker,
+  and that result is reported. This costs one worker start per such
+  survivor.
+- Read large worker replies without running out of stack. The dry-run
+  reply carries every test's coverage and can reach megabytes on a big
+  suite; it was collected by appending code lists (quadratic) and parsed
+  from a code list, which exhausted the default stack and was reported as
+  "The dry run did not complete: crashed". Replies are now gathered as
+  strings and parsed from a string, and an error raised while reading a
+  reply, such as `resource_error(stack)`, is reported as that error
+  instead of `crashed`.
+
 ## 0.3.2 (2026-10-29)
 
 - Fixes a regression in 0.3.1: every mutant of a module that another loaded module imports came back as a compile error. The worker still unloads a file before loading a mutant, which keeps the 0.3.1 fix, but it now keeps SWI-Prolog's record of which modules loaded the file.

@@ -26,17 +26,17 @@ id: TEST-cert-generator-calls-operator-hooks
 type: test
 proof_receipts:
   - version: kibi.proof-receipt.v2
-    receipt_id: PR-9934c60c130a09a80f2d5bd5
+    receipt_id: PR-b23fc949352b8512e16816b9
     test_id: TEST-cert-generator-calls-operator-hooks
     scope: integration
     outcome: passed
-    code_snapshot: 4438def34e66ffe8937d68d0c5f0887183e35451bf5083911dda87a8daffdd59
-    environment_hash: 0fe4faff3abd9383846f773ccd03a2e551c0e1792023b3084ed58b8687bccfaa
-    started_at: '2026-11-16T18:06:32.394Z'
-    finished_at: '2026-11-16T18:07:14.325Z'
-    artifact_digest: 3992beee0ca4fb3672ae8309ca8ee97cb67d7776525624fa7ea9b9fd9d514bb0
+    code_snapshot: b181f25f7491fffa2ecf01be2851c46f0a872d49fb7c0910f5a67ecbe04ff844
+    environment_hash: 0cc9b1056827c082ba7fde13e12a6fc34fc4f1aaab90a190610d3107646ae956
+    started_at: '2026-12-25T13:33:48.640Z'
+    finished_at: '2026-12-25T13:34:35.785Z'
+    artifact_digest: 3de50ecebab77393d69ce7d8e5356708cf8ab0ec324ff9f3ad72962176956685
     contract_hash: bfe2285bd9336776b82aa7d7be41df63e11d33688a3c5606f7b69ae7315a9355
-    binding_hash: 11b5c3df76211c965abe28acf414c395d404872db2e8cfbaf8fd85a68719eacb
+    binding_hash: b331593bf5add085d502d5b1c64722601ae76e2745a971fb31683d7505b5d6b7
     fingerprint: 2d0ee9cdedfde677c773862c248815487caa549f328832b8b03e9c37a0b0468d
     fingerprint_components:
       contract: bfe2285bd9336776b82aa7d7be41df63e11d33688a3c5606f7b69ae7315a9355
@@ -101,6 +101,7 @@ proof_receipts:
           - compound/1
           - compound_name_arguments/3
           - config_value/3
+          - confirm/8
           - coverage_index/3
           - covering_tests/3
           - current_prolog_flag/2
@@ -202,7 +203,7 @@ proof_receipts:
           - worker_options/3
           - worker_start/3
           - worker_stop/1
-    certificate_digest: 7b4bdf09b9117c62d246102c2c5fdec00ea17d9441e5b20dc0cfe89e4b4c8b96
+    certificate_digest: 451b18b6c0b0b7a8c60fbd2cb25261a0264f001a7bab0b612f36f67e693344e9
     claim_bindings:
       - claim_key: CLAIM-52A2B13D36667257
         requirement_id: REQ-AUTO-211A7AC532ADA588

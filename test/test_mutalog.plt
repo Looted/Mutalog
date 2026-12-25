@@ -494,6 +494,65 @@ test(pool_thread_in_main_thread) :-
                          'src/p.pl:4:3:literal:1'-survived,
                          'src/p.pl:4:3:literal:2'-survived ]).
 
+%   The second mutant passes its test only because the first left a
+%   global variable set in the worker; it is run again on a fresh worker
+%   and killed there. Run from the main thread so coverage records it.
+
+test(survivor_confirmed_on_fresh_worker) :-
+    tmp_project(Dir, "check(X) :- X > 0.\ntidy :- nb_setval(p_skip, true), nb_setval(p_skip, false).\np(_).\n",
+                ":- use_module('../src/p').\n:- begin_tests(c).\ntest(tidy) :- p:tidy, nb_getval(p_skip, false).\ntest(check) :- ( nb_current(p_skip, true) -> true ; p:check(1), \\+ p:check(0) ).\n:- end_tests(c).\n"),
+    mutalog_dry_run(Dir, [operators([goal_true, compare])], dry(_, [file(_, Ms, _)], _, Ctx, _)),
+    once(( member(Leak, Ms), get_dict(id, Leak, 'src/p.pl:3:34:goal_true:1') )),
+    once(( member(Cmp, Ms), get_dict(id, Cmp, 'src/p.pl:2:13:compare:1') )),
+    message_queue_create(JQ),
+    message_queue_create(RQ),
+    thread_send_message(JQ, job(1, Leak, [c:tidy], 5000)),
+    thread_send_message(JQ, job(2, Cmp, [c:check], 5000)),
+    thread_send_message(JQ, done),
+    mutalog_run:pool_thread(settings(Ctx, 0, 0), JQ, RQ),
+    findall(I-S, ( between(1, 2, _),
+                   thread_get_message(RQ, done(I, r(_, S, _, _, _)), [timeout(0)]) ), Rs0),
+    msort(Rs0, Rs),
+    message_queue_destroy(JQ),
+    message_queue_destroy(RQ),
+    assertion(Rs == [1-killed, 2-killed]).
+
+%   Only a survivor on a used worker is run again: not a survivor on a
+%   fresh worker, and not a killed mutant. Each test run appends a line
+%   to a file, so the reruns can be counted.
+
+test(only_used_worker_survivors_rerun) :-
+    tmp_project(Dir, "extra(X) :- X > 5.\ncheck(X) :- X > 0.\np(_).\n", ""),
+    directory_file_path(Dir, runs, Runs),
+    format(string(Tests),
+           ":- use_module('../src/p').\n:- begin_tests(c).\ntest(extra) :- log(e), p:extra(10).\ntest(check) :- log(c), p:check(1), \\+ p:check(0).\n:- end_tests(c).\nlog(T) :- setup_call_cleanup(open(~q, append, S), format(S, '~~w~~n', [T]), close(S)).\n",
+           [Runs]),
+    directory_file_path(Dir, 'test/p.plt', TestFile),
+    write_file(TestFile, Tests),
+    mutalog_dry_run(Dir, [operators([goal_true, compare])], dry(_, [file(_, Ms, _)], _, Ctx, _)),
+    delete_file(Runs),
+    once(( member(Ge, Ms), get_dict(id, Ge, 'src/p.pl:2:13:compare:1') )),
+    once(( member(Gt, Ms), get_dict(id, Gt, 'src/p.pl:2:13:goal_true:1') )),
+    once(( member(Ck, Ms), get_dict(id, Ck, 'src/p.pl:3:13:compare:1') )),
+    message_queue_create(JQ),
+    message_queue_create(RQ),
+    thread_send_message(JQ, job(1, Ge, [c:extra], 5000)),
+    thread_send_message(JQ, job(2, Ck, [c:check], 5000)),
+    thread_send_message(JQ, job(3, Gt, [c:extra], 5000)),
+    thread_send_message(JQ, done),
+    mutalog_run:pool_thread(settings(Ctx, 0, 0), JQ, RQ),
+    findall(I-S, ( between(1, 3, _),
+                   thread_get_message(RQ, done(I, r(_, S, _, _, _)), [timeout(0)]) ), Rs0),
+    msort(Rs0, Rs),
+    message_queue_destroy(JQ),
+    message_queue_destroy(RQ),
+    read_file_to_string(Runs, Log, []),
+    split_string(Log, "\n", "", Lines0),
+    exclude(==(""), Lines0, Lines),
+    msort(Lines, Sorted),
+    assertion(Rs == [1-survived, 2-killed, 3-survived]),
+    assertion(Sorted == ["c", "e", "e", "e"]).
+
 %   No test enters the code, so there is nothing for the pool to run.
 
 test(nothing_covered) :-
@@ -900,10 +959,127 @@ test(failing_dry_run) :-
 
 test(meta_goal_args, Few == []) :-
     fixture_mutants('meta_goals.pl', [goal_true], Ms),
-    findall(Line, ( between(6, 28, Line),
+    findall(Line, ( between(8, 30, Line),
                     aggregate_all(count, ( member(M, Ms), get_dict(line, M, Line) ), N),
                     N < 2 ),
             Few).
+
+%   And inside every other kind of meta argument: Var^Goal, the goal
+%   arguments of built-ins, lambda bodies and the file's own
+%   meta_predicate declarations.
+
+%   Each line holds one meta-predicate call, and every goal inside it
+%   gets its own goal mutant. A template that looks like a lambda is
+%   data, and a library meta-predicate Mutalog does not know
+%   (concurrent_forall/2) is a plain goal.
+
+test(other_meta_args, Got == Expected) :-
+    fixture_mutants('meta_goals.pl', [goal_true], Ms),
+    findall(L-O, ( member(M, Ms), get_dict(line, M, L), between(41, 65, L),
+                   get_dict(original, M, O) ),
+            Got0),
+    msort(Got0, Got),
+    msort([ 41-"setof(X, Y^a(Y), _)",
+                 41-"a(Y)",
+                 42-"bagof(X, a(X), _)",
+                 42-"a(X)",
+                 43-"aggregate(count, Y^a(Y), _)",
+                 43-"a(Y)",
+                 44-"with_mutex(m, a(X))",
+                 44-"a(X)",
+                 45-"catch_with_backtrace(a(X), _, a(X))",
+                 45-"a(X)",
+                 45-"a(X)",
+                 46-"findnsols(1, X, a(X), _)",
+                 46-"a(X)",
+                 47-"maplist([Y]>>a(Y), [X])",
+                 47-"a(Y)",
+                 48-"foldl([Y,A0,A]>>(a(Y), A = A0), [X], 0, _)",
+                 48-"a(Y)",
+                 48-"A = A0",
+                 49-"include(\\Y^a(Y), [X], _)",
+                 49-"a(Y)",
+                 50-"maplist(\\[Y]^a(Y), [X])",
+                 50-"a(Y)",
+                 51-"maplist([X]/(\\Y^a(Y)), [X])",
+                 51-"a(Y)",
+                 52-"aggregate(count, X, Y^a(Y), _)",
+                 52-"a(Y)",
+                 53-"rdf_transaction(a(X))",
+                 53-"a(X)",
+                 54-"exclude([Y]>>a(Y), [X], _)",
+                 54-"a(Y)",
+                 55-"partition([Y]>>a(Y), [X], _, _)",
+                 55-"a(Y)",
+                 56-"partition([Y,O]>>(a(Y), O = (=)), [X], _, _, _)",
+                 56-"a(Y)",
+                 56-"O = (=)",
+                 57-"convlist([Y,Y]>>a(Y), [X], _)",
+                 57-"a(Y)",
+                 58-"maplist(_, [X])",
+                 59-"setof(X, _, _)",
+                 60-"guarded(a(X))",
+                 60-"a(X)",
+                 61-"each([Y]>>a(Y), [X])",
+                 61-"a(Y)",
+                 62-"each(plus(1), [X])",
+                 63-"findall(A/(\\B^a(B)), a(A), _)",
+                 63-"a(A)",
+                 64-"foreach(a(X), a(X))",
+                 64-"a(X)",
+                 64-"a(X)",
+                 65-"concurrent_forall(a(X), a(X))" ], Expected).
+
+%   A closure that is not a lambda is data, so its literals are mutated.
+
+test(closure_is_data, Os == ["1", "1"]) :-
+    fixture_mutants('meta_goals.pl', [literal], Ms),
+    findall(O, ( member(M, Ms), get_dict(line, M, 62), get_dict(original, M, O) ), Os).
+
+%   Looking up a goal's meta arguments loads no library into module
+%   system, where the project's own code would see it.
+
+test(meta_lookup_autoloads_nothing) :-
+    assertion(\+ current_predicate(system:concurrent_forall/2)),
+    fixture_mutants('meta_goals.pl', [goal_true], _),
+    assertion(\+ current_predicate(system:concurrent_forall/2)).
+
+%   Every goal argument SWI-Prolog declares for a built-in is mutated as
+%   a goal, so a new built-in meta-predicate needs no change here.
+
+test(every_builtin_meta_arg, Missed == []) :-
+    findall(Spec, builtin_goal_spec(Spec), Specs),
+    assertion(Specs \== []),
+    findall(Spec, ( member(Spec, Specs), \+ builtin_goal_mutated(Spec) ), Missed).
+
+builtin_goal_spec(Spec) :-
+    current_predicate(system:Name/Arity),
+    \+ sub_atom(Name, 0, _, _, '$'),
+    \+ memberchk(Name, [',', ';', '->', '*->', '\\+', ':', initialization]),
+    functor(G, Name, Arity),
+    predicate_property(system:G, meta_predicate(Spec)),
+    once(goal_arg(Spec, _)).
+
+goal_arg(Spec, I) :-
+    arg(I, Spec, S),
+    memberchk(S, [0, ^]).
+
+%   p :- Name(goal_here, ...) with goal_here in every goal argument: each
+%   must get its own goal_fail mutant.
+
+builtin_goal_mutated(Spec) :-
+    functor(Spec, Name, Arity),
+    functor(G, Name, Arity),
+    forall(goal_arg(Spec, I), nb_setarg(I, G, goal_here)),
+    aggregate_all(count, goal_arg(Spec, _), Want),
+    format(string(Text), "p :- ~q.~n", [G]),
+    tmp_file_stream(text, File, Out),
+    write(Out, Text),
+    close(Out),
+    call_cleanup(( read_source(File, Src),
+                   source_mutants(Src, 'p.pl', [goal_fail], Ms) ),
+                 delete_file(File)),
+    aggregate_all(count, ( member(M, Ms), get_dict(original, M, "goal_here") ), Want).
 
 test(soft_cut_is_no_cut, Rs == ["(a(X), !)"]) :-
     replacements('meta_goals.pl', cut_insert, Rs).
