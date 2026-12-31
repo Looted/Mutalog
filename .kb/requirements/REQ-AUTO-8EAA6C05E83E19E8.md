@@ -1,7 +1,7 @@
 ---
 title: Generator must re-read every spliced mutant under mutalog list --check and compare it with the clause the runner will load.
 status: open
-text_ref: readme:README.md#L138
+text_ref: readme:README.md#L159
 tags:
   - strict-modeling
   - confidence:0.90
@@ -39,4 +39,4 @@ Generator must re-read every spliced mutant under mutalog list --check and compa
 
 > `mutalog list --check` re-reads every spliced mutant and compares it with the clause the runner will load.
 
-Source: Mutalog README - README.md#L138
+Source: Mutalog README - README.md#L159

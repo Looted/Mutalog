@@ -1,7 +1,7 @@
 ---
 title: Scheduler must retry a mutant that crashes its worker on a fresh worker up to retries times.
 status: open
-text_ref: readme:README.md#L136
+text_ref: readme:README.md#L157
 tags:
   - strict-modeling
   - confidence:0.90
@@ -39,4 +39,4 @@ Scheduler must retry a mutant that crashes its worker on a fresh worker up to re
 
 > A mutant that crashes its worker is tried again on a fresh worker, up to `retries` times.
 
-Source: Mutalog README - README.md#L136
+Source: Mutalog README - README.md#L157

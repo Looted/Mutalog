@@ -1,7 +1,7 @@
 ---
 title: Runner must limit each mutant to timeout_factor times its covering tests' dry-run time plus timeout_ms.
 status: open
-text_ref: readme:README.md#L135
+text_ref: readme:README.md#L156
 tags:
   - strict-modeling
   - confidence:0.90
@@ -39,4 +39,4 @@ Runner must limit each mutant to timeout_factor times its covering tests' dry-ru
 
 > Each mutant gets a limit of `timeout_factor` times its covering tests' dry-run time, plus `timeout_ms`.
 
-Source: Mutalog README - README.md#L135
+Source: Mutalog README - README.md#L156

@@ -1,7 +1,7 @@
 ---
 title: Config must be read from an optional mutalog.config.pl in the project root where every key is optional.
 status: open
-text_ref: readme:README.md#L89
+text_ref: readme:README.md#L106
 tags:
   - strict-modeling
   - confidence:0.90
@@ -39,4 +39,4 @@ Config must be read from an optional mutalog.config.pl in the project root where
 
 > Put a `mutalog.config.pl` in the project root. Every key is optional.
 
-Source: Mutalog README - README.md#L89
+Source: Mutalog README - README.md#L106

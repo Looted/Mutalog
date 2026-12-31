@@ -1,5 +1,5 @@
 ---
-title: The HTML report loads nothing from the network
+title: The HTML report needs network access
 status: active
 fact_kind: property_value
 subject_key: reporter.write_mutation_html
@@ -13,4 +13,6 @@ origin:
 id: FACT-NEG-CB32BF7DBFE62DAA
 type: fact
 ---
-The situation the failure-side scenario sets up for REQ-AUTO-CB32BF7DBFE62DAA: the guarantee is put under attack, and the system must refuse or contain it.
+The failure-side situation for REQ-AUTO-CB32BF7DBFE62DAA: mutation.html loads a script, style or font from the network, so it does not render offline.
+
+Its rejection scenario assumes this situation, and the end-to-end test that verifies the scenario checks that Mutalog does not let it happen.

@@ -1,7 +1,7 @@
 ---
 title: Worker must run only the tests that entered the mutated clause and stop at the first failure.
 status: open
-text_ref: readme:README.md#L134
+text_ref: readme:README.md#L155
 tags:
   - strict-modeling
   - confidence:0.90
@@ -39,4 +39,4 @@ Worker must run only the tests that entered the mutated clause and stop at the f
 
 > A worker then runs only the tests that entered the mutated clause, stopping at the first failure.
 
-Source: Mutalog README - README.md#L134
+Source: Mutalog README - README.md#L155

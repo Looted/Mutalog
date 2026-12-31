@@ -1,7 +1,7 @@
 ---
 title: Reader must read source files with SWI-Prolog's own reader so operators, quoting, dicts and strings are handled exactly as the compiler handles them.
 status: open
-text_ref: readme:README.md#L132
+text_ref: readme:README.md#L153
 tags:
   - strict-modeling
   - confidence:0.90
@@ -39,4 +39,4 @@ Reader must read source files with SWI-Prolog's own reader so operators, quoting
 
 > Each file is read with SWI-Prolog's own reader (`prolog_read_source_term/4`), so operators, quoting, dicts and strings are handled exactly as the compiler handles them.
 
-Source: Mutalog README - README.md#L132
+Source: Mutalog README - README.md#L153

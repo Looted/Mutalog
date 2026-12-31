@@ -1,7 +1,7 @@
 ---
 title: Reporter must compute the mutation score as killed plus timeout over killed, timeout, survived and no coverage.
 status: open
-text_ref: readme:README.md#L85
+text_ref: readme:README.md#L102
 tags:
   - strict-modeling
   - confidence:0.90
@@ -39,4 +39,4 @@ Reporter must compute the mutation score as killed plus timeout over killed, tim
 
 > The mutation score is the share of mutants detected, counting killed and timeout, out of killed, timeout, survived and no coverage.
 
-Source: Mutalog README - README.md#L85
+Source: Mutalog README - README.md#L102

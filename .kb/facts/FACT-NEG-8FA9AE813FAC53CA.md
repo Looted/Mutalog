@@ -1,5 +1,5 @@
 ---
-title: A crashing mutant is not retried past the limit
+title: A crashing mutant is retried more often than retries allows
 status: active
 fact_kind: property_value
 subject_key: scheduler.retry_a_mutant
@@ -13,4 +13,6 @@ origin:
 id: FACT-NEG-8FA9AE813FAC53CA
 type: fact
 ---
-The situation the failure-side scenario sets up for REQ-AUTO-8FA9AE813FAC53CA: the guarantee is put under attack, and the system must refuse or contain it.
+The failure-side situation for REQ-AUTO-8FA9AE813FAC53CA: A mutant that crashes its worker every time is retried on fresh workers more times than the retries setting allows.
+
+Its rejection scenario assumes this situation, and the end-to-end test that verifies the scenario checks that Mutalog does not let it happen.

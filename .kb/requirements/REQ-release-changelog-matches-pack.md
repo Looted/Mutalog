@@ -1,7 +1,7 @@
 ---
 title: CI must fail when the version in pack.pl has no matching section in CHANGELOG.md.
 status: open
-text_ref: readme:README.md#L182
+text_ref: readme:README.md#L183
 tags:
   - strict-modeling
   - confidence:0.80
@@ -42,4 +42,4 @@ The version bump and its changelog section land together in one pull request, wr
 
 > 2. To release, run `npm run version-packages` in a pull request. It consumes the pending changesets, bumps the version in `package.json` and `pack.pl`, and writes a dated `## X.Y.Z` section of `CHANGELOG.md` from them. CI fails if the three disagree.
 
-Source: Mutalog README - README.md#L182
+Source: Mutalog README - README.md#L183

@@ -1,7 +1,7 @@
 ---
 title: 'Operators must include arith, which mutates: `+` and `-`, `*` and `/`, `//` `mod` `rem` to `*`, `min` and `max`, `<<` and `>>`; unary minus removed.'
 status: open
-text_ref: readme:README.md#L116
+text_ref: readme:README.md#L136
 tags:
   - strict-modeling
   - confidence:0.90
@@ -39,4 +39,4 @@ Operators must include arith, which mutates: `+` and `-`, `*` and `/`, `//` `mod
 
 > | `arith` | `+` and `-`, `*` and `/`, `//` `mod` `rem` to `*`, `min` and `max`, `<<` and `>>`; unary minus removed | `X is A + B` to `X is A - B` |
 
-Source: Mutalog README - README.md#L116
+Source: Mutalog README - README.md#L136

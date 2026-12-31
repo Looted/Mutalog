@@ -1,7 +1,7 @@
 ---
 title: Dry run must stop the run when a test fails, because mutants can only be judged against a green suite.
 status: open
-text_ref: readme:README.md#L133
+text_ref: readme:README.md#L154
 tags:
   - strict-modeling
   - confidence:0.90
@@ -39,4 +39,4 @@ Dry run must stop the run when a test fails, because mutants can only be judged 
 
 > A failing test stops the run, because mutants can only be judged against a green suite.
 
-Source: Mutalog README - README.md#L133
+Source: Mutalog README - README.md#L154

@@ -1,7 +1,7 @@
 ---
 title: Release must refuse a version that is already tagged.
 status: open
-text_ref: readme:README.md#L185
+text_ref: readme:README.md#L186
 tags:
   - strict-modeling
   - confidence:0.80
@@ -46,4 +46,4 @@ PR #9 replaced hand-pushed release tags with a Release workflow run on master, b
 
 > If a release fails, run the **Release** workflow on `master` from the Actions tab to retry it; it refuses a version that is already tagged. Don't create tags or releases by hand: a tag on a commit whose `pack.pl` disagrees can't be reused.
 
-Source: Mutalog README - README.md#L185
+Source: Mutalog README - README.md#L186

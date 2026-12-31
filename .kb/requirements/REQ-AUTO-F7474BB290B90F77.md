@@ -1,7 +1,7 @@
 ---
 title: Dry run must run each test in a child swipl under coverage and record its time and the clauses of the mutated files it entered.
 status: open
-text_ref: readme:README.md#L133
+text_ref: readme:README.md#L154
 tags:
   - strict-modeling
   - confidence:0.90
@@ -39,4 +39,4 @@ Dry run must run each test in a child swipl under coverage and record its time a
 
 > A child `swipl` loads the tests and runs each one under SWI-Prolog's coverage instrumentation.
 
-Source: Mutalog README - README.md#L133
+Source: Mutalog README - README.md#L154

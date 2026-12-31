@@ -1,7 +1,7 @@
 ---
 title: 'Operators must include unify, which mutates: `=` and `\=`, `==` and `\==`, `=@=` and `\=@=`.'
 status: open
-text_ref: readme:README.md#L118
+text_ref: readme:README.md#L138
 tags:
   - strict-modeling
   - confidence:0.90
@@ -39,4 +39,4 @@ Operators must include unify, which mutates: `=` and `\=`, `==` and `\==`, `=@=`
 
 > | `unify` | `=` and `\=`, `==` and `\==`, `=@=` and `\=@=` | `X == Y` to `X \== Y` |
 
-Source: Mutalog README - README.md#L118
+Source: Mutalog README - README.md#L138

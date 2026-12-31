@@ -1,7 +1,7 @@
 ---
 title: Operators must be extensible by projects through the multifile hooks mutalog:operator/2 and mutalog:mutate/4.
 status: open
-text_ref: readme:README.md#L128
+text_ref: readme:README.md#L149
 tags:
   - strict-modeling
   - confidence:0.90
@@ -39,4 +39,4 @@ Operators must be extensible by projects through the multifile hooks mutalog:ope
 
 > Operators are clauses of the multifile hooks `mutalog:operator/2` and `mutalog:mutate/4`, so a project can add its own
 
-Source: Mutalog README - README.md#L128
+Source: Mutalog README - README.md#L149

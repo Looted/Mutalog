@@ -1,5 +1,5 @@
 ---
-title: The JSON report writes no status outside schema version 2
+title: mutation.json does not follow schema version 2
 status: active
 fact_kind: property_value
 subject_key: reporter.write_version_2
@@ -13,4 +13,6 @@ origin:
 id: FACT-NEG-20DC4E062C4C1FC7
 type: fact
 ---
-The situation the failure-side scenario sets up for REQ-AUTO-20DC4E062C4C1FC7: the guarantee is put under attack, and the system must refuse or contain it.
+The failure-side situation for REQ-AUTO-20DC4E062C4C1FC7: Mutalog writes a mutation.json that does not follow version 2 of the mutation-testing-report-schema, for example with a status the schema does not define.
+
+Its rejection scenario assumes this situation, and the end-to-end test that verifies the scenario checks that Mutalog does not let it happen.

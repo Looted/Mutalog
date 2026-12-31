@@ -1,5 +1,5 @@
 ---
-title: A mutant does not run tests that never entered it
+title: A mutant runs tests that never entered the mutated clause
 status: active
 fact_kind: property_value
 subject_key: runner.worker
@@ -13,4 +13,6 @@ origin:
 id: FACT-NEG-ECC62318E485FD92
 type: fact
 ---
-The situation the failure-side scenario sets up for REQ-AUTO-ECC62318E485FD92: the guarantee is put under attack, and the system must refuse or contain it.
+The failure-side situation for REQ-AUTO-ECC62318E485FD92: The worker runs tests for a mutant that never entered its clause in the dry run, or keeps running tests after the first failure.
+
+Its rejection scenario assumes this situation, and the end-to-end test that verifies the scenario checks that Mutalog does not let it happen.
