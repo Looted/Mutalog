@@ -13,3 +13,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-1f555f7492ee
+  - type: supersedes
+    from: REQ-operator-cut
+    to: REQ-AUTO-1BE4DE98E4A99F3C
+    created_at: 2027-01-01T09:45:36.025Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b9c1f802e4ed
+  - type: constrains
+    from: REQ-operator-cut
+    to: FACT-SUBJECT-8BA8A11C1ED74069
+    created_at: 2027-01-01T09:45:36.037Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0d3e1c14ed34
+  - type: specified_by
+    from: REQ-operator-cut
+    to: SCEN-the-cut-operator-removes-a-cut
+    created_at: 2027-01-01T09:45:36.040Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0b09ac025571
+  - type: requires_property
+    from: REQ-operator-cut
+    to: FACT-PROP-default-operators-include-cut
+    created_at: 2027-01-01T09:45:36.042Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-86c08dc4ac09

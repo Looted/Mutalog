@@ -1,6 +1,6 @@
 ---
 title: Names includes cut, cut_insert
-status: active
+status: deprecated
 text_ref: mcp://kibi/model-requirement
 tags:
   - strict-modeling

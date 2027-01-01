@@ -498,7 +498,17 @@
     ]
   },
   {
-    "test_id": "TEST-cert-default-operators-include-cut-cut-insert",
+    "test_id": "TEST-cert-default-operators-include-cut",
+    "steps": [
+      [
+        "swipl",
+        "test/run.pl",
+        "e2e:operator_cut"
+      ]
+    ]
+  },
+  {
+    "test_id": "TEST-cert-default-operators-include-cut-insert",
     "steps": [
       [
         "swipl",

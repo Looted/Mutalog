@@ -1,0 +1,29 @@
+relationships:
+  - id: rel-f33b6134592b
+    type: supersedes
+    from: REQ-operator-cut-insert
+    to: REQ-AUTO-1BE4DE98E4A99F3C
+    created_at: "2027-01-01T09:45:38.574Z"
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+  - type: constrains
+    from: REQ-operator-cut-insert
+    to: FACT-SUBJECT-8BA8A11C1ED74069
+    created_at: 2027-01-01T09:45:38.574Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-557625902c33
+  - type: specified_by
+    from: REQ-operator-cut-insert
+    to: SCEN-the-cut-insert-operator-inserts-a-cut
+    created_at: 2027-01-01T09:45:38.585Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e553d555cc2a
+  - type: requires_property
+    from: REQ-operator-cut-insert
+    to: FACT-PROP-default-operators-include-cut-insert
+    created_at: 2027-01-01T09:45:38.588Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-257e6ffede4e

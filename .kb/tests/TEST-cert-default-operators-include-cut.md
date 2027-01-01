@@ -1,5 +1,5 @@
 ---
-title: The default operators include cut and cut_insert
+title: The default operators include cut
 status: active
 verification_scope: integration
 verification_perspective: internal
@@ -16,28 +16,28 @@ proof_contract:
     file: prolog/mutalog/config.pl
     functor: default_operators/1
   proves:
-    - CLAIM-1B3B492641375B1A
+    - CLAIM-00293DF114A8EEA9
 origin:
   kind: agent
-  recorded_at: '2026-11-02T11:28:21.515Z'
-id: TEST-cert-default-operators-include-cut-cut-insert
+  recorded_at: '2027-01-01T09:46:02.386Z'
+id: TEST-cert-default-operators-include-cut
 type: test
 proof_receipts:
   - version: kibi.proof-receipt.v2
-    receipt_id: PR-a67cddb84d2ddde0afc1c9e0
-    test_id: TEST-cert-default-operators-include-cut-cut-insert
+    receipt_id: PR-b47dbb5751a24cc3ea260b23
+    test_id: TEST-cert-default-operators-include-cut
     scope: integration
     outcome: passed
-    code_snapshot: 0fabdfcbeb7d8f0b3ffb789ad4f980e760c77043984694a57fe914533dd44b23
+    code_snapshot: c94da9fea72f8f9575dcb8b02db08b52892a8dfce59c847c1ddec86fed35f54e
     environment_hash: 0cc9b1056827c082ba7fde13e12a6fc34fc4f1aaab90a190610d3107646ae956
-    started_at: '2026-12-31T19:34:52.003Z'
-    finished_at: '2026-12-31T19:35:28.866Z'
-    artifact_digest: e561cbc76c7d7589b4e118b894dc3f6bbccc4f02bfd1da99c88ffb14fd04778d
-    contract_hash: f0b53f064129c1b997375574ce38c0f1ae5a30c98cbc985bc3c0f99b8f8cfa17
-    binding_hash: 5f24a22c4dcbd33894ea8db3ac4b248be95c9607c405c53c57ca3ee25feaebf4
-    fingerprint: 77b47666a56caf0deb63201b283e23f83ab46ba281f5c9d34c7f40a66ffde429
+    started_at: '2027-01-01T09:47:24.566Z'
+    finished_at: '2027-01-01T09:47:25.527Z'
+    artifact_digest: 7a04be6ae681f9f675b746d77d5bc200be8f3ed9325c373995f3520c4faee872
+    contract_hash: ba90e4bd2376fc1ed95ccb66c903aa82169a803ec9e648eb0d4c495fddbbe213
+    binding_hash: 9d64afda8fc533fe99ee05089b98f34b03e671847ec030d5fdf4b6a389f05d61
+    fingerprint: 26c14ca8ecffd24df978801423fd0b48c5249206760cd072fc8b938a6ccae1b6
     fingerprint_components:
-      contract: f0b53f064129c1b997375574ce38c0f1ae5a30c98cbc985bc3c0f99b8f8cfa17
+      contract: ba90e4bd2376fc1ed95ccb66c903aa82169a803ec9e648eb0d4c495fddbbe213
       integration: c737391e036529661d1133ede485cc0c7e0cd44f13a68e4ca3ca4ce96e583b98
       command: c9ec4783a29134c6c0d1c8e48e18a94e22343779b220e65da267bcaebe14f40b
       bindings: 4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945
@@ -63,7 +63,7 @@ proof_receipts:
     certificate:
       version: kibi.code-certificate.v1
       kind: source
-      test_id: TEST-cert-default-operators-include-cut-cut-insert
+      test_id: TEST-cert-default-operators-include-cut
       source:
         reader: prolog
         file: prolog/mutalog/config.pl
@@ -91,22 +91,17 @@ proof_receipts:
           - goal_fail
           - clause_drop
           - literal
-    certificate_digest: ba20ad43b9d800c085c1f94d90cd80e8abd2d24618d9fe85c203595bd66e88f1
+    certificate_digest: 347af859b4f55e4efa2cb9d05a7cf111e9beb4d46eeac6cac324b0b0c870f334
     claim_bindings:
-      - claim_key: CLAIM-1B3B492641375B1A
-        requirement_id: REQ-AUTO-1BE4DE98E4A99F3C
-        fact_id: FACT-PROP-9F648F9D683A1D04
+      - claim_key: CLAIM-00293DF114A8EEA9
+        requirement_id: REQ-operator-cut
+        fact_id: FACT-PROP-default-operators-include-cut
         binding: derived
         scope: source
         obligation:
           kind: set_relation
           members:
             - cut
-            - cut_insert
           operator: includes
 ---
-Source proof for REQ-AUTO-1BE4DE98E4A99F3C. Kibi reads the list in `default_operators/1` in `prolog/mutalog/config.pl` and checks it includes `cut`, `cut_insert`, so the operator runs without any configuration.
-
-## Context
-
-The proof run executes the end-to-end test `e2e:operator_cut`, which shows the behaviour; Kibi reads the code itself at ingest and decides the claim from what it reads.
+Source proof: the `prolog` reader reads `default_operators/1` in prolog/mutalog/config.pl and checks that the list includes the operator. The step runs `e2e:operator_cut`.

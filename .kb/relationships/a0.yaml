@@ -20,3 +20,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-7fd97eee996c
+  - type: implements
+    from: SYM-operators-mutalog-mutatecut
+    to: REQ-operator-cut
+    created_at: 2027-01-01T09:46:16.560Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d83c82c19bbf

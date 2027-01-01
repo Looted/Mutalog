@@ -13,3 +13,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-620370f152cc
+  - type: implements
+    from: SYM-config-default-operators
+    to: REQ-operator-cut
+    created_at: 2027-01-01T09:46:21.553Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-75ff621247f7
+  - type: implements
+    from: SYM-config-default-operators
+    to: REQ-operator-cut-insert
+    created_at: 2027-01-01T09:46:21.558Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-efeed84f9bf9
+  - type: covered_by
+    from: SYM-config-default-operators
+    to: TEST-cert-default-operators-include-cut
+    created_at: 2027-01-01T09:46:21.560Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a3292b55a99f
+  - type: covered_by
+    from: SYM-config-default-operators
+    to: TEST-cert-default-operators-include-cut-insert
+    created_at: 2027-01-01T09:46:21.562Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-60b2ed71fb2e

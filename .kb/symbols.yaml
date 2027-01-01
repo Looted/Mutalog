@@ -176,26 +176,30 @@ symbols:
       - type: executable_for
         target: TEST-e2e-operator-cut
       - type: executable_for
-        target: TEST-cert-default-operators-include-cut-cut-insert
+        target: TEST-cert-default-operators-include-cut
+      - type: executable_for
+        target: TEST-cert-default-operators-include-cut-insert
   - id: SYM-operators-mutalog-mutatecut
     title: mutalog:mutate(cut
     sourceFile: prolog/mutalog/operators.pl
     symbol_role: behavioral
+    granularity_reason: extractor-miss
+    status: active
     relationships:
-      - type: implements
-        target: REQ-AUTO-1BE4DE98E4A99F3C
       - type: covered_by
         target: TEST-e2e-operator-cut
-    granularity_reason: extractor-miss
+      - type: implements
+        target: REQ-operator-cut
   - id: SYM-generate-body-has-cut
     title: body_has_cut
     sourceFile: prolog/mutalog/generate.pl
     symbol_role: behavioral
+    status: active
     relationships:
-      - type: implements
-        target: REQ-AUTO-1BE4DE98E4A99F3C
       - type: covered_by
         target: TEST-e2e-operator-cut
+      - type: implements
+        target: REQ-operator-cut-insert
   - id: SYM-test-e2e-operator-goal-true
     title: operator_goal_true
     sourceFile: test/test_e2e.plt
@@ -1091,61 +1095,66 @@ symbols:
     title: default_operators
     sourceFile: prolog/mutalog/config.pl
     symbol_role: behavioral
+    status: active
     relationships:
-      - type: implements
-        target: REQ-AUTO-0675D067D8B21673
-      - type: covered_by
-        target: TEST-cert-default-operators-include-negate
-      - type: covered_by
-        target: TEST-e2e-operator-negate
-      - type: implements
-        target: REQ-AUTO-178AB1F1C5F1EFE0
-      - type: covered_by
-        target: TEST-cert-default-operators-include-clause-drop
-      - type: covered_by
-        target: TEST-e2e-operator-clause-drop
-      - type: implements
-        target: REQ-AUTO-1BE4DE98E4A99F3C
-      - type: covered_by
-        target: TEST-cert-default-operators-include-cut-cut-insert
-      - type: covered_by
-        target: TEST-e2e-operator-cut
-      - type: implements
-        target: REQ-AUTO-2A92238812D104CF
-      - type: covered_by
-        target: TEST-cert-default-operators-include-goal-true
-      - type: covered_by
-        target: TEST-e2e-operator-goal-true
-      - type: implements
-        target: REQ-AUTO-3D0DDBEA31FECCB8
       - type: covered_by
         target: TEST-cert-default-operators-include-arith
       - type: covered_by
-        target: TEST-e2e-operator-arith
-      - type: implements
-        target: REQ-AUTO-653372986C2F6926
-      - type: covered_by
-        target: TEST-cert-default-operators-include-goal-fail
-      - type: covered_by
-        target: TEST-e2e-operator-goal-fail
-      - type: implements
-        target: REQ-AUTO-7F9EBE3BDABCE064
-      - type: covered_by
-        target: TEST-cert-default-operators-include-unify
-      - type: covered_by
-        target: TEST-e2e-operator-unify
-      - type: implements
-        target: REQ-AUTO-A3B9E1922440A581
-      - type: covered_by
-        target: TEST-cert-default-operators-include-literal
-      - type: covered_by
-        target: TEST-e2e-operator-literal
-      - type: implements
-        target: REQ-AUTO-BBEC6285F92001DC
+        target: TEST-cert-default-operators-include-clause-drop
       - type: covered_by
         target: TEST-cert-default-operators-include-compare
       - type: covered_by
+        target: TEST-cert-default-operators-include-cut
+      - type: covered_by
+        target: TEST-cert-default-operators-include-cut-insert
+      - type: covered_by
+        target: TEST-cert-default-operators-include-goal-fail
+      - type: covered_by
+        target: TEST-cert-default-operators-include-goal-true
+      - type: covered_by
+        target: TEST-cert-default-operators-include-literal
+      - type: covered_by
+        target: TEST-cert-default-operators-include-negate
+      - type: covered_by
+        target: TEST-cert-default-operators-include-unify
+      - type: covered_by
+        target: TEST-e2e-operator-arith
+      - type: covered_by
+        target: TEST-e2e-operator-clause-drop
+      - type: covered_by
         target: TEST-e2e-operator-compare
+      - type: covered_by
+        target: TEST-e2e-operator-cut
+      - type: covered_by
+        target: TEST-e2e-operator-goal-fail
+      - type: covered_by
+        target: TEST-e2e-operator-goal-true
+      - type: covered_by
+        target: TEST-e2e-operator-literal
+      - type: covered_by
+        target: TEST-e2e-operator-negate
+      - type: covered_by
+        target: TEST-e2e-operator-unify
+      - type: implements
+        target: REQ-AUTO-0675D067D8B21673
+      - type: implements
+        target: REQ-AUTO-178AB1F1C5F1EFE0
+      - type: implements
+        target: REQ-AUTO-2A92238812D104CF
+      - type: implements
+        target: REQ-AUTO-3D0DDBEA31FECCB8
+      - type: implements
+        target: REQ-AUTO-653372986C2F6926
+      - type: implements
+        target: REQ-AUTO-7F9EBE3BDABCE064
+      - type: implements
+        target: REQ-AUTO-A3B9E1922440A581
+      - type: implements
+        target: REQ-AUTO-BBEC6285F92001DC
+      - type: implements
+        target: REQ-operator-cut
+      - type: implements
+        target: REQ-operator-cut-insert
   - id: SYM-proof-config-keys
     title: main
     sourceFile: proof/config_keys.pl
@@ -1435,3 +1444,17 @@ symbols:
         target: REQ-AUTO-A94EF4A2296AFF54
       - type: covered_by
         target: TEST-e2e-hard-limit-stops-a-swallowed-time-limit
+  - id: SYM-operators-mutalog-mutate-cut-insert
+    title: mutalog:mutate(cut_insert
+    status: active
+    sourceFile: prolog/mutalog/operators.pl
+    symbol_role: behavioral
+    granularity_reason: extractor-miss
+    origin:
+      kind: agent
+      recorded_at: 2027-01-01T09:46:17.497Z
+    relationships:
+      - type: covered_by
+        target: TEST-e2e-operator-cut
+      - type: implements
+        target: REQ-operator-cut-insert
