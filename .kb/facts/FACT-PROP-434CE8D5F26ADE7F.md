@@ -1,6 +1,6 @@
 ---
 title: Settle Mutants With No Covering Test As No Coverage Without Running Anything required
-status: active
+status: deprecated
 text_ref: readme:README.md#L134
 tags:
   - strict-modeling

@@ -1,6 +1,6 @@
 ---
 title: Worker Drop Stale Clauses
-status: active
+status: deprecated
 text_ref: mcp://kibi/model-requirement
 tags:
   - strict-modeling

@@ -1,6 +1,6 @@
 ---
 title: The cut operators remove and insert cuts
-status: active
+status: deprecated
 origin:
   kind: agent
   recorded_at: '2026-10-29T17:52:22.818Z'

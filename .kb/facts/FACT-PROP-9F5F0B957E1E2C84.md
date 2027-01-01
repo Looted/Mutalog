@@ -1,6 +1,6 @@
 ---
 title: Retry A Mutant That Crashes Its Worker On A Fresh Worker Up To Retries Times required
-status: active
+status: deprecated
 text_ref: readme:README.md#L136
 tags:
   - strict-modeling

@@ -1,6 +1,6 @@
 ---
 title: Run Only The Tests That Entered The Mutated Clause And Stop At The First Failure required
-status: active
+status: deprecated
 text_ref: readme:README.md#L134
 tags:
   - strict-modeling

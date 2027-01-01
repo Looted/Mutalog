@@ -1,7 +1,7 @@
 ---
 title: The version step must copy the version in package.json into pack.pl and write a dated CHANGELOG.md section for it below the introduction.
 status: open
-text_ref: readme:README.md#L182
+text_ref: readme:README.md#L183
 tags:
   - strict-modeling
   - confidence:0.80

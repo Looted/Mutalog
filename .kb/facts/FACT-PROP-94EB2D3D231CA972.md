@@ -1,6 +1,6 @@
 ---
 title: Publish The Version In Pack Pl When The Release Workflow Is Run On Master required
-status: active
+status: deprecated
 text_ref: mcp://kibi/model-requirement
 tags:
   - strict-modeling

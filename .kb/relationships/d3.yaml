@@ -1,11 +1,4 @@
 relationships:
-  - id: rel-08f9bb69573c
-    type: assumes
-    from: SCEN-refuse-mutalog-list-runs-no-test
-    to: FACT-NEG-5245DE11724348A5
-    created_at: "2026-11-02T11:31:56.421Z"
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
   - type: verified_by
     from: SCEN-refuse-mutalog-list-runs-no-test
     to: TEST-e2e-list-prints-mutants-without-running
@@ -20,3 +13,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-e12689aedbfd
+  - type: implements
+    from: SYM-mutalog-break-code
+    to: REQ-run-fails-an-unmet-break-threshold
+    created_at: 2027-01-01T09:48:59.525Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-aa4727b60cd0
+  - type: assumes
+    from: SCEN-refuse-mutalog-list-runs-no-test
+    to: FACT-NEG-cli-list-runs-tests
+    created_at: 2027-01-01T10:02:45.486Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c7701cd570df

@@ -24,17 +24,17 @@ id: TEST-cert-mutant-id-fields-in-order
 type: test
 proof_receipts:
   - version: kibi.proof-receipt.v2
-    receipt_id: PR-b539cd889c8fd4c0e0f5b88e
+    receipt_id: PR-daa1bf9bf2ef12bc2268fc41
     test_id: TEST-cert-mutant-id-fields-in-order
     scope: integration
     outcome: passed
-    code_snapshot: 4438def34e66ffe8937d68d0c5f0887183e35451bf5083911dda87a8daffdd59
-    environment_hash: 0fe4faff3abd9383846f773ccd03a2e551c0e1792023b3084ed58b8687bccfaa
-    started_at: '2026-11-16T18:06:32.394Z'
-    finished_at: '2026-11-16T18:07:14.325Z'
-    artifact_digest: 3992beee0ca4fb3672ae8309ca8ee97cb67d7776525624fa7ea9b9fd9d514bb0
+    code_snapshot: d13b2408d9ace479c1ff11b8b84416b6aecb94a91fa0d9cce4846278725e2c30
+    environment_hash: 0cc9b1056827c082ba7fde13e12a6fc34fc4f1aaab90a190610d3107646ae956
+    started_at: '2027-01-01T10:04:45.483Z'
+    finished_at: '2027-01-01T10:05:49.886Z'
+    artifact_digest: 7aab71a2368cbaa2f6d48909f6005eca227deb20b63c3e312c1588e3963e0c6f
     contract_hash: 926c759bd838b2bc7359183c1755fa8288c1f91606ca6a657d183a886f7672f4
-    binding_hash: edb921677421db1ab9526237ae545a7a208a370b57c64ef8d60be88910911810
+    binding_hash: 7543ded9fe1939a6e711bf8fd5ea2676b1f1bcd718d2692c21a3038d53955d5d
     fingerprint: 0676ed6a27d5e2e5b6a0fbf09fee5ca15be03a96c2b6eb52c8d12e2c4b9a11c3
     fingerprint_components:
       contract: 926c759bd838b2bc7359183c1755fa8288c1f91606ca6a657d183a886f7672f4

@@ -1,0 +1,15 @@
+relationships:
+  - id: rel-2c37f7322886
+    type: assumes
+    from: SCEN-refuse-a-project-without-a-config-file-cannot-run
+    to: FACT-NEG-config-file-required
+    created_at: "2027-01-01T09:54:46.193Z"
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+  - type: verified_by
+    from: SCEN-refuse-a-project-without-a-config-file-cannot-run
+    to: TEST-e2e-config-file-is-optional-and-read
+    created_at: 2027-01-01T09:54:46.194Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2500d5847a32

@@ -1,7 +1,7 @@
 ---
 title: Reporter must write mutation.json in the open mutation-testing-report-schema format, schema version 2.
 status: open
-text_ref: readme:README.md#L70
+text_ref: readme:README.md#L75
 tags:
   - strict-modeling
   - confidence:0.90
@@ -39,4 +39,4 @@ Reporter must write mutation.json in the open mutation-testing-report-schema for
 
 > `mutation.json` follows the open `mutation-testing-report-schema` format, schema version 2
 
-Source: Mutalog README - README.md#L70
+Source: Mutalog README - README.md#L75

@@ -1,0 +1,29 @@
+relationships:
+  - id: rel-5f481e05e53a
+    type: supersedes
+    from: REQ-mutants-run-in-child-processes
+    to: REQ-AUTO-43894D6940BD6965
+    created_at: "2027-01-01T09:57:39.124Z"
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+  - type: constrains
+    from: REQ-mutants-run-in-child-processes
+    to: FACT-SUBJECT-EB7AA39EFFE605B0
+    created_at: 2027-01-01T09:57:39.125Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-cd0cc36429b0
+  - type: specified_by
+    from: REQ-mutants-run-in-child-processes
+    to: SCEN-a-mutant-that-halts-its-worker-does-not-stop-the-run
+    created_at: 2027-01-01T09:57:39.136Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-38f4850800b1
+  - type: requires_property
+    from: REQ-mutants-run-in-child-processes
+    to: FACT-PROP-worker-start-calls-process-create
+    created_at: 2027-01-01T09:57:39.139Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c512564a9ffa

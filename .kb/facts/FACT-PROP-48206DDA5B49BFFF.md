@@ -1,6 +1,6 @@
 ---
 title: Stop The Run When A Test Fails Because Mutants Can Only Be Judged Against A Green Suite required
-status: active
+status: deprecated
 text_ref: readme:README.md#L133
 tags:
   - strict-modeling

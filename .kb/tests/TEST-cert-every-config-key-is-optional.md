@@ -16,7 +16,7 @@ proof_contract:
     arg: 1
     export: default_setting/2
   proves:
-    - CLAIM-7E601561E9998F9C
+    - CLAIM-A670F373FF8DFA0B
 origin:
   kind: agent
   recorded_at: '2026-11-02T12:15:33.586Z'
@@ -24,20 +24,20 @@ id: TEST-cert-every-config-key-is-optional
 type: test
 proof_receipts:
   - version: kibi.proof-receipt.v2
-    receipt_id: PR-ad63ee8939459e9d9057baf9
+    receipt_id: PR-7a52acf0e2d0a6e364346cfd
     test_id: TEST-cert-every-config-key-is-optional
     scope: integration
     outcome: passed
-    code_snapshot: 4438def34e66ffe8937d68d0c5f0887183e35451bf5083911dda87a8daffdd59
-    environment_hash: 0fe4faff3abd9383846f773ccd03a2e551c0e1792023b3084ed58b8687bccfaa
-    started_at: '2026-11-16T18:06:32.394Z'
-    finished_at: '2026-11-16T18:07:14.325Z'
-    artifact_digest: 3992beee0ca4fb3672ae8309ca8ee97cb67d7776525624fa7ea9b9fd9d514bb0
-    contract_hash: ee6ee8fe3aeebbd0a6038d99e10ef5312ad12bf6ffecd693695f44d7f87d7bed
-    binding_hash: c6ad195b4d333e9f3e23c7ab86e355a88c10862c070bdeb492ff23595cb3bb78
-    fingerprint: 82230c399bec2102ae21aba5d20a7be3bb6938b0735e28ec7f87d7103990fcba
+    code_snapshot: d13b2408d9ace479c1ff11b8b84416b6aecb94a91fa0d9cce4846278725e2c30
+    environment_hash: 0cc9b1056827c082ba7fde13e12a6fc34fc4f1aaab90a190610d3107646ae956
+    started_at: '2027-01-01T10:04:45.483Z'
+    finished_at: '2027-01-01T10:05:49.886Z'
+    artifact_digest: 7aab71a2368cbaa2f6d48909f6005eca227deb20b63c3e312c1588e3963e0c6f
+    contract_hash: 356e4f7974fd903b7a28414600d4e2a192dc5451ceec36b0fbcf062b271f63bc
+    binding_hash: d445a72e99eb949ec7112be41ae7aa82b4cee32ace55363037db3c0d468b5e94
+    fingerprint: 67c1b57470a4de40b0cdb3d1d4e2c7f951d70cfdb6248333082609764a501dc3
     fingerprint_components:
-      contract: ee6ee8fe3aeebbd0a6038d99e10ef5312ad12bf6ffecd693695f44d7f87d7bed
+      contract: 356e4f7974fd903b7a28414600d4e2a192dc5451ceec36b0fbcf062b271f63bc
       integration: c737391e036529661d1133ede485cc0c7e0cd44f13a68e4ca3ca4ce96e583b98
       command: c9ec4783a29134c6c0d1c8e48e18a94e22343779b220e65da267bcaebe14f40b
       bindings: 4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945
@@ -118,9 +118,9 @@ proof_receipts:
       version: kibi.code-certificate.v1
     certificate_digest: fcf5abff378a77c8e04701685f2b496535e6f7ccdf7fe4275a2043df667602ac
     claim_bindings:
-      - claim_key: CLAIM-7E601561E9998F9C
-        requirement_id: REQ-AUTO-CE1F43687FF92977
-        fact_id: FACT-PROP-B60F579E6B8AFE38
+      - claim_key: CLAIM-A670F373FF8DFA0B
+        requirement_id: REQ-config-keys-are-optional
+        fact_id: FACT-PROP-config-keys-optional
         binding: derived
         scope: code
         obligation:

@@ -1,6 +1,6 @@
 ---
 title: Dropped Clauses Stop Answering After Reload = true
-status: active
+status: deprecated
 text_ref: mcp://kibi/model-requirement
 tags:
   - strict-modeling

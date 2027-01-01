@@ -1,6 +1,6 @@
 ---
 title: Reporter Exit With Status 1
-status: active
+status: deprecated
 text_ref: readme:README.md#L85
 tags:
   - strict-modeling

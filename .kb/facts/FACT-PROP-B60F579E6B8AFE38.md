@@ -1,6 +1,6 @@
 ---
 title: Optional = concurrency, ignore, ignore_mutants, load, mutate, operators, report_dir, reporters, retries, root, stack_limit, tests, thresholds, timeout_factor, timeout_ms, worker_reuse
-status: active
+status: deprecated
 text_ref: mcp://kibi/model-requirement
 tags:
   - strict-modeling

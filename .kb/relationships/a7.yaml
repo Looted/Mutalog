@@ -20,3 +20,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-e39b4b1dcc17
+  - type: implements
+    from: SYM-bin-mutalog
+    to: REQ-pack-needs-only-swi-prolog-9
+    created_at: 2027-01-01T09:50:18.541Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e4002e48e200
+  - type: assumes
+    from: SCEN-refuse-a-swallowed-time-limit-keeps-its-worker
+    to: FACT-NEG-hard-limit-never-fires
+    created_at: 2027-01-01T09:57:08.806Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0ffc6a46cd97
+  - type: verified_by
+    from: SCEN-refuse-a-swallowed-time-limit-keeps-its-worker
+    to: TEST-e2e-hard-limit-stops-a-swallowed-time-limit
+    created_at: 2027-01-01T09:57:08.820Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4c9b74256934

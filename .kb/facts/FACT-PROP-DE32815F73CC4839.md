@@ -1,6 +1,6 @@
 ---
 title: Margin Seconds = 10
-status: active
+status: deprecated
 text_ref: mcp://kibi/model-requirement
 tags:
   - strict-modeling

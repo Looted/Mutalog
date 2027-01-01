@@ -13,3 +13,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-276da82a06dd
+  - type: verified_by
+    from: SCEN-refuse-a-worker-loads-the-project-for-each-mutant
+    to: TEST-e2e-worker-loads-the-project-once
+    created_at: 2027-01-01T09:57:47.379Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-60929fadd53d
+  - type: assumes
+    from: SCEN-refuse-a-worker-loads-the-project-for-each-mutant
+    to: FACT-NEG-worker-project-extra-loads
+    created_at: 2027-01-01T10:08:58.356Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e20cc71a0723

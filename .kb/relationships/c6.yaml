@@ -1,0 +1,36 @@
+relationships:
+  - id: rel-4145b73d8529
+    type: supersedes
+    from: REQ-config-file-is-optional
+    to: REQ-AUTO-CE1F43687FF92977
+    created_at: "2027-01-01T09:54:50.226Z"
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+  - type: constrains
+    from: REQ-config-file-is-optional
+    to: FACT-SUBJECT-config-file
+    created_at: 2027-01-01T09:54:50.226Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4d5594a5c819
+  - type: specified_by
+    from: REQ-config-file-is-optional
+    to: SCEN-the-config-file-is-optional-and-read-when-present
+    created_at: 2027-01-01T09:54:50.238Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3bebbf322ade
+  - type: specified_by
+    from: REQ-config-file-is-optional
+    to: SCEN-refuse-a-project-without-a-config-file-cannot-run
+    created_at: 2027-01-01T09:54:50.240Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-3a2599a710b9
+  - type: requires_property
+    from: REQ-config-file-is-optional
+    to: FACT-PROP-config-file-optional
+    created_at: 2027-01-01T09:54:50.243Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-35c263f6363e

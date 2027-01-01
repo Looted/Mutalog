@@ -1,6 +1,6 @@
 ---
 title: Reporter Fail Mostly Compile Errors
-status: active
+status: deprecated
 text_ref: mcp://kibi/model-requirement
 tags:
   - strict-modeling

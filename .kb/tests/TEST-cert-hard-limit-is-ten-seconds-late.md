@@ -15,7 +15,7 @@ proof_contract:
     - symbol_id: SYM-run-hard-limit-margin
       export: hard_limit_margin/1
   proves:
-    - CLAIM-9689B01275D74ACA
+    - CLAIM-DAEED58C4447BF99
 origin:
   kind: agent
   recorded_at: '2026-11-02T14:28:35.214Z'
@@ -23,20 +23,20 @@ id: TEST-cert-hard-limit-is-ten-seconds-late
 type: test
 proof_receipts:
   - version: kibi.proof-receipt.v2
-    receipt_id: PR-46a2385053313a02e3c4bee7
+    receipt_id: PR-a8c4604b8f8c6ba785309ac5
     test_id: TEST-cert-hard-limit-is-ten-seconds-late
     scope: integration
     outcome: passed
-    code_snapshot: 4438def34e66ffe8937d68d0c5f0887183e35451bf5083911dda87a8daffdd59
-    environment_hash: 0fe4faff3abd9383846f773ccd03a2e551c0e1792023b3084ed58b8687bccfaa
-    started_at: '2026-11-16T18:06:32.394Z'
-    finished_at: '2026-11-16T18:07:14.325Z'
-    artifact_digest: 3992beee0ca4fb3672ae8309ca8ee97cb67d7776525624fa7ea9b9fd9d514bb0
-    contract_hash: 86f88207e35d1891962a351ea411f55398a14499e32fe5a11887475d2369fa34
-    binding_hash: 9ca533ef4863f83e4d440306c92e5b012fda4568c2a3f853ecef9eec1d6baa21
-    fingerprint: a7a22411833fc1d4322594e28240c23969391b416dfcc1999c27bbbd70b73ee9
+    code_snapshot: d13b2408d9ace479c1ff11b8b84416b6aecb94a91fa0d9cce4846278725e2c30
+    environment_hash: 0cc9b1056827c082ba7fde13e12a6fc34fc4f1aaab90a190610d3107646ae956
+    started_at: '2027-01-01T10:04:45.483Z'
+    finished_at: '2027-01-01T10:05:49.886Z'
+    artifact_digest: 7aab71a2368cbaa2f6d48909f6005eca227deb20b63c3e312c1588e3963e0c6f
+    contract_hash: 0523bc46d41108ae330b7f69a9994b3d4792359ce888c305d474ea8a91dfadcf
+    binding_hash: 37c307f8cc89a181e46a56baf0c3bd6845af011cf808e14e304c06fd11b933ed
+    fingerprint: 4f198cf0a5d8cad77f81e88472295c8412cd7639645e9bc1f56ecb8c27ae7b9c
     fingerprint_components:
-      contract: 86f88207e35d1891962a351ea411f55398a14499e32fe5a11887475d2369fa34
+      contract: 0523bc46d41108ae330b7f69a9994b3d4792359ce888c305d474ea8a91dfadcf
       integration: c737391e036529661d1133ede485cc0c7e0cd44f13a68e4ca3ca4ce96e583b98
       command: c9ec4783a29134c6c0d1c8e48e18a94e22343779b220e65da267bcaebe14f40b
       bindings: 4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945
@@ -73,9 +73,9 @@ proof_receipts:
       version: kibi.code-certificate.v1
     certificate_digest: c9c278d2ba1a46220b594ae717a2dad545525372e697180b099e4426f38ae69b
     claim_bindings:
-      - claim_key: CLAIM-9689B01275D74ACA
-        requirement_id: REQ-AUTO-A94EF4A2296AFF54
-        fact_id: FACT-PROP-DE32815F73CC4839
+      - claim_key: CLAIM-DAEED58C4447BF99
+        requirement_id: REQ-controller-hard-limit-is-10-seconds-late
+        fact_id: FACT-PROP-hard-limit-margin-10
         binding: derived
         scope: code
         obligation:

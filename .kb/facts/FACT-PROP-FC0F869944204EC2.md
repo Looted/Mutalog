@@ -1,6 +1,6 @@
 ---
 title: Start The Mutants With The Longest Limits First required
-status: active
+status: deprecated
 text_ref: readme:README.md#L136
 tags:
   - strict-modeling

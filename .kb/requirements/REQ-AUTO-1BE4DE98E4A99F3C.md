@@ -1,6 +1,6 @@
 ---
 title: 'Operators must include cut, which mutates: Removes a cut; inserts one after the first goal of a non-last clause that has none.'
-status: open
+status: closed
 text_ref: readme:README.md#L120
 tags:
   - strict-modeling
@@ -26,8 +26,9 @@ semantic_inventory:
       end: 125
 origin:
   kind: import
-  ref: readme:README.md#L120
+  ref: 'Piotr, 2027-01-01, project chat: "1-3 is fine", approving: "1. Split the `cut` rule in two, because inserting a cut is now its own operator."'
   recorded_at: '2026-10-29T16:05:27.940Z'
+  approved_by: Piotr Franczyk
 firmness: firm
 required_evidence: asserted
 id: REQ-AUTO-1BE4DE98E4A99F3C

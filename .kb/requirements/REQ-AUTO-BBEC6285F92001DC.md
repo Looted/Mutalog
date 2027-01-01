@@ -1,7 +1,7 @@
 ---
 title: 'Operators must include compare, which mutates: Arithmetic and standard-order comparisons, across the boundary and flipped.'
 status: open
-text_ref: readme:README.md#L117
+text_ref: readme:README.md#L137
 tags:
   - strict-modeling
   - confidence:0.90
@@ -39,4 +39,4 @@ Operators must include compare, which mutates: Arithmetic and standard-order com
 
 > | `compare` | Arithmetic and standard-order comparisons, across the boundary and flipped | `X > 0` to `X >= 0`, `X =< 0` |
 
-Source: Mutalog README - README.md#L117
+Source: Mutalog README - README.md#L137

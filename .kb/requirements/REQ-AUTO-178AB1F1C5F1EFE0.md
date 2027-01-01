@@ -1,7 +1,7 @@
 ---
 title: 'Operators must include clause_drop, which mutates: Removes one clause of a multi-clause predicate.'
 status: open
-text_ref: readme:README.md#L123
+text_ref: readme:README.md#L144
 tags:
   - strict-modeling
   - confidence:0.90
@@ -39,4 +39,4 @@ Operators must include clause_drop, which mutates: Removes one clause of a multi
 
 > | `clause_drop` | Removes one clause of a multi-clause predicate | the second of `p(a). p(b).` |
 
-Source: Mutalog README - README.md#L123
+Source: Mutalog README - README.md#L144

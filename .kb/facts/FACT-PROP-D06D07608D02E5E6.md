@@ -1,6 +1,6 @@
 ---
 title: Name Specific Downstream Or Consumer Projects In Code Tests Docs Ci Workflows Commit Messages Or Pull Request Descriptions forbidden
-status: active
+status: deprecated
 text_ref: agents:AGENTS.md#L3
 tags:
   - strict-modeling

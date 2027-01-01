@@ -1,6 +1,6 @@
 ---
 title: Loads Mutants Of Modules Exporting The Same Name = true
-status: active
+status: deprecated
 text_ref: mcp://kibi/model-requirement
 tags:
   - strict-modeling

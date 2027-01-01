@@ -1,18 +1,4 @@
 relationships:
-  - id: rel-eae84921dc33
-    type: constrains
-    from: REQ-AUTO-F237B3AAC9F552A2
-    to: FACT-SUBJECT-ED83E6BB1D331C61
-    created_at: "2026-10-29T16:05:30.031Z"
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-  - type: requires_property
-    from: REQ-AUTO-F237B3AAC9F552A2
-    to: FACT-PROP-20E3677EFAA31E8E
-    created_at: 2026-10-29T16:05:30.031Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-cf432d5e181b
   - type: specified_by
     from: REQ-AUTO-F237B3AAC9F552A2
     to: SCEN-directives-dcg-rules-and-tests-are-never-mutated
@@ -27,3 +13,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-f604340e148c
+  - type: requires_property
+    from: REQ-AUTO-F237B3AAC9F552A2
+    to: FACT-PROP-generator-mutation-sites-covers-directives-dcg-chr-tests
+    created_at: 2027-01-01T10:01:54.122Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-ddd042bb3a38
+  - type: constrains
+    from: REQ-AUTO-F237B3AAC9F552A2
+    to: FACT-SUBJECT-generator-mutation-sites
+    created_at: 2027-01-01T10:01:54.129Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-095f08500877

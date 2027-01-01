@@ -1,7 +1,7 @@
 ---
 title: Reporter must write mutation.html as one self-contained page that needs no network access.
 status: open
-text_ref: readme:README.md#L69
+text_ref: readme:README.md#L74
 tags:
   - strict-modeling
   - confidence:0.90
@@ -39,4 +39,4 @@ Reporter must write mutation.html as one self-contained page that needs no netwo
 
 > `mutation.html` is one self-contained page with no network access.
 
-Source: Mutalog README - README.md#L69
+Source: Mutalog README - README.md#L74

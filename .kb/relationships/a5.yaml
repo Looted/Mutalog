@@ -1,0 +1,8 @@
+relationships:
+  - id: rel-4e33e5c54c74
+    type: implements
+    from: SYM-run-covering-tests
+    to: REQ-worker-runs-only-covering-tests
+    created_at: "2027-01-01T09:55:57.274Z"
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert

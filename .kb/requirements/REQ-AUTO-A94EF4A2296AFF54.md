@@ -1,7 +1,7 @@
 ---
 title: Controller must enforce a hard limit 10 seconds after the worker time limit and replace a worker that misses it.
-status: open
-text_ref: readme:README.md#L135
+status: closed
+text_ref: readme:README.md#L156
 tags:
   - strict-modeling
   - confidence:0.90
@@ -27,8 +27,9 @@ semantic_inventory:
 rationale: Code under test can catch the time limit exception and loop on.
 origin:
   kind: import
-  ref: readme:README.md#L135
+  ref: 'Piotr, 2027-01-01, project chat: "1-3 is fine", approving: "3. Split 9 rules that each mix two behaviours, and shorten the sentence-long names."'
   recorded_at: '2026-10-29T16:05:34.136Z'
+  approved_by: Piotr Franczyk
 firmness: firm
 required_evidence: asserted
 id: REQ-AUTO-A94EF4A2296AFF54
@@ -44,4 +45,4 @@ Code under test can catch the time limit exception and loop on.
 
 > so the controller also enforces a hard limit 10 seconds later.
 
-Source: Mutalog README - README.md#L135
+Source: Mutalog README - README.md#L156

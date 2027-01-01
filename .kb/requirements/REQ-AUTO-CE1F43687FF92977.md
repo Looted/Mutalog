@@ -1,7 +1,7 @@
 ---
 title: Config must be read from an optional mutalog.config.pl in the project root where every key is optional.
-status: open
-text_ref: readme:README.md#L89
+status: closed
+text_ref: readme:README.md#L106
 tags:
   - strict-modeling
   - confidence:0.90
@@ -26,8 +26,9 @@ semantic_inventory:
       end: 102
 origin:
   kind: import
-  ref: readme:README.md#L89
+  ref: 'Piotr, 2027-01-01, project chat: "1-3 is fine", approving: "3. Split 9 rules that each mix two behaviours, and shorten the sentence-long names."'
   recorded_at: '2026-10-29T16:05:40.769Z'
+  approved_by: Piotr Franczyk
 firmness: firm
 required_evidence: asserted
 id: REQ-AUTO-CE1F43687FF92977
@@ -39,4 +40,4 @@ Config must be read from an optional mutalog.config.pl in the project root where
 
 > Put a `mutalog.config.pl` in the project root. Every key is optional.
 
-Source: Mutalog README - README.md#L89
+Source: Mutalog README - README.md#L106

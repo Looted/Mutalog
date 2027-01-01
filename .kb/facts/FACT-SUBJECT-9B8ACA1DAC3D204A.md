@@ -1,6 +1,6 @@
 ---
 title: Scheduler Start Limits First
-status: active
+status: deprecated
 text_ref: readme:README.md#L136
 tags:
   - strict-modeling

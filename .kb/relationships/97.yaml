@@ -1,0 +1,15 @@
+relationships:
+  - id: rel-8a3667fadf36
+    type: assumes
+    from: SCEN-refuse-a-run-that-misses-break-exits-with-0
+    to: FACT-NEG-run-exit-code-passes-unmet-break
+    created_at: "2027-01-01T09:48:54.713Z"
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+  - type: verified_by
+    from: SCEN-refuse-a-run-that-misses-break-exits-with-0
+    to: TEST-e2e-break-threshold-sets-the-exit-code
+    created_at: 2027-01-01T09:48:54.714Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-6458bf83f11f

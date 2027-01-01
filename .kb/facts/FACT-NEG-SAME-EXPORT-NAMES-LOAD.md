@@ -1,6 +1,6 @@
 ---
-title: Two modules exporting the same name cause no compile error
-status: active
+title: Mutants of two modules that export the same name fail to load
+status: deprecated
 fact_kind: property_value
 subject_key: worker.reload_same_export_names
 property_key: loads_mutants_of_modules_exporting_the_same_name
@@ -13,4 +13,6 @@ origin:
 id: FACT-NEG-SAME-EXPORT-NAMES-LOAD
 type: fact
 ---
-The situation the failure-side scenario sets up for REQ-same-export-names-load: the guarantee is put under attack, and the system must refuse or contain it.
+The failure-side situation for REQ-same-export-names-load: Two mutated modules export the same name, and the mutants of the second one are reported as compile errors because the reload clashes in the worker module.
+
+Its rejection scenario assumes this situation, and the end-to-end test that verifies the scenario checks that Mutalog does not let it happen.

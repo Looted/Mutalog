@@ -1,6 +1,6 @@
 ---
 title: Re Run Only The Chosen Mutants When Given Mutalog Run Only With Their Ids required
-status: active
+status: deprecated
 text_ref: readme:README.md#L45
 tags:
   - strict-modeling

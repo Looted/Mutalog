@@ -1,7 +1,7 @@
 ---
 title: Generator must not mutate directives, DCG rules, CHR rules or anything inside begin_tests/end_tests.
 status: open
-text_ref: readme:README.md#L126
+text_ref: readme:README.md#L147
 tags:
   - strict-modeling
   - confidence:0.90
@@ -39,4 +39,4 @@ Generator must not mutate directives, DCG rules, CHR rules or anything inside be
 
 > Directives, DCG rules, CHR rules and anything inside `begin_tests`/`end_tests` are never mutated.
 
-Source: Mutalog README - README.md#L126
+Source: Mutalog README - README.md#L147

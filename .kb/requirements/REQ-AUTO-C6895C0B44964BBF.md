@@ -1,7 +1,7 @@
 ---
 title: Scheduler must start the mutants with the longest limits first.
 status: open
-text_ref: readme:README.md#L136
+text_ref: readme:README.md#L157
 tags:
   - strict-modeling
   - confidence:0.90
@@ -39,4 +39,4 @@ Scheduler must start the mutants with the longest limits first.
 
 > Mutants with the longest limits start first, so a slow mutant doesn't leave the other workers idle at the end.
 
-Source: Mutalog README - README.md#L136
+Source: Mutalog README - README.md#L157

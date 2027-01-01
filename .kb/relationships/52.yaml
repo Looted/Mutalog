@@ -1,18 +1,4 @@
 relationships:
-  - id: rel-28bc3b1ccb85
-    type: constrains
-    from: REQ-dropped-clauses-stop-answering
-    to: FACT-SUBJECT-4B7EAF99301B76CE
-    created_at: '2026-10-29T19:06:27.326Z'
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-  - type: requires_property
-    from: REQ-dropped-clauses-stop-answering
-    to: FACT-PROP-3BB81498BA54BB25
-    created_at: 2026-10-29 19:06:27.326000+00:00
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-060fe7b18a1f
   - type: specified_by
     from: REQ-dropped-clauses-stop-answering
     to: SCEN-a-clause-that-a-mutant-drops-stops-answering-after-the-reload
@@ -34,10 +20,73 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-2fbcf13375be
-  - type: assumes
-    from: SCEN-refuse-two-modules-exporting-the-same-name-cause-no-compile-er
-    to: FACT-NEG-SAME-EXPORT-NAMES-LOAD
-    created_at: 2026-11-02T11:36:56.276Z
+  - type: supersedes
+    from: REQ-pack-needs-only-swi-prolog-9
+    to: REQ-AUTO-674E6097A8013135
+    created_at: 2027-01-01T09:50:14.087Z
     created_by: kibi/upsert
     source: mcp://kibi/upsert
-    id: rel-2c966c395291
+    id: rel-58212810ec90
+  - type: supersedes
+    from: REQ-pack-needs-only-swi-prolog-9
+    to: REQ-AUTO-E3EDF783E91FB673
+    created_at: 2027-01-01T09:50:14.102Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b5d9e26217a6
+  - type: constrains
+    from: REQ-pack-needs-only-swi-prolog-9
+    to: FACT-SUBJECT-1A147A674E3740BA
+    created_at: 2027-01-01T09:50:14.107Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1005304a7d19
+  - type: specified_by
+    from: REQ-pack-needs-only-swi-prolog-9
+    to: SCEN-the-pack-needs-nothing-outside-swi-prolog
+    created_at: 2027-01-01T09:50:14.111Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-15e83c07fe6b
+  - type: specified_by
+    from: REQ-pack-needs-only-swi-prolog-9
+    to: SCEN-the-pack-has-no-node-dependency
+    created_at: 2027-01-01T09:50:14.116Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-454864230cfd
+  - type: specified_by
+    from: REQ-pack-needs-only-swi-prolog-9
+    to: SCEN-refuse-the-pack-needs-something-outside-swi-prolog
+    created_at: 2027-01-01T09:50:14.121Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a03452345b58
+  - type: requires_property
+    from: REQ-pack-needs-only-swi-prolog-9
+    to: FACT-PROP-pack-requires-prolog-9
+    created_at: 2027-01-01T09:50:14.129Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-17d34cab2906
+  - type: assumes
+    from: SCEN-refuse-two-modules-exporting-the-same-name-cause-no-compile-er
+    to: FACT-NEG-worker-reload-same-export-names-clash
+    created_at: 2027-01-01T10:03:04.466Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5a9922039aef
+  - type: requires_property
+    from: REQ-dropped-clauses-stop-answering
+    to: FACT-PROP-worker-reload-drops-stale-clauses
+    created_at: 2027-01-01T10:03:11.161Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-29f52cf3a733
+  - type: constrains
+    from: REQ-dropped-clauses-stop-answering
+    to: FACT-SUBJECT-874A84BA12A35B13
+    created_at: 2027-01-01T10:03:11.172Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-05c9309e059d

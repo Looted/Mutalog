@@ -1,6 +1,6 @@
 ---
 title: Mutate Directives Dcg Rules Chr Rules Or Anything Inside Begin Tests End Tests forbidden
-status: active
+status: deprecated
 text_ref: readme:README.md#L126
 tags:
   - strict-modeling

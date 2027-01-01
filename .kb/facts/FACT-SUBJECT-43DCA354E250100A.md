@@ -1,6 +1,6 @@
 ---
 title: Scheduler Retry A Mutant
-status: active
+status: deprecated
 text_ref: readme:README.md#L136
 tags:
   - strict-modeling

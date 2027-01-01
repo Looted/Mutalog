@@ -1,6 +1,6 @@
 ---
 title: A score below break fails the run
-status: active
+status: deprecated
 expects: rejection
 origin:
   kind: agent

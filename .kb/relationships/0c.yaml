@@ -1,11 +1,4 @@
 relationships:
-  - id: rel-68fe9029f484
-    type: assumes
-    from: SCEN-refuse-a-failing-test-refuses-the-run
-    to: FACT-NEG-3FC60457FD45514E
-    created_at: "2026-11-02T11:31:49.070Z"
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
   - type: verified_by
     from: SCEN-refuse-a-failing-test-refuses-the-run
     to: TEST-e2e-failing-test-stops-the-run
@@ -13,3 +6,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-56a010325a84
+  - type: implements
+    from: SYM-operators-mutalog-mutate-cut-insert
+    to: REQ-operator-cut-insert
+    created_at: 2027-01-01T09:46:17.634Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7c1362af2f79
+  - type: covered_by
+    from: SYM-operators-mutalog-mutate-cut-insert
+    to: TEST-e2e-operator-cut
+    created_at: 2027-01-01T09:46:17.640Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-32d827a19d2e
+  - type: assumes
+    from: SCEN-refuse-a-failing-test-refuses-the-run
+    to: FACT-NEG-dry-run-goes-on-after-a-failing-test
+    created_at: 2027-01-01T10:01:02.673Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-2cf147d666dd

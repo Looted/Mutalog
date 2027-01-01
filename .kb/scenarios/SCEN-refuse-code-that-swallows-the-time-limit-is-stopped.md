@@ -1,6 +1,6 @@
 ---
 title: Code that swallows the time limit is stopped
-status: active
+status: deprecated
 expects: rejection
 origin:
   kind: agent

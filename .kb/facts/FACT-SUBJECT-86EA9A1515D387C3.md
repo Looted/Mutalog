@@ -1,6 +1,6 @@
 ---
 title: Reporter Write Mutation Html
-status: active
+status: deprecated
 text_ref: readme:README.md#L69
 tags:
   - strict-modeling
