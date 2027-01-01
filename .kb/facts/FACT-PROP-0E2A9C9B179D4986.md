@@ -1,6 +1,6 @@
 ---
 title: Exit With Status 1 When The Mutation Score Is Below The Break Threshold required
-status: active
+status: deprecated
 text_ref: readme:README.md#L85
 tags:
   - strict-modeling

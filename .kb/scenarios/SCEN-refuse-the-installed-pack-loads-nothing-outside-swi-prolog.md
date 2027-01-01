@@ -1,6 +1,6 @@
 ---
 title: The installed pack loads nothing outside SWI-Prolog
-status: active
+status: deprecated
 expects: rejection
 origin:
   kind: agent

@@ -3,11 +3,11 @@ title: The break threshold sets the exit code
 status: active
 origin:
   kind: agent
-  recorded_at: '2026-10-29T17:52:45.802Z'
+  recorded_at: '2027-01-01T09:48:55.539Z'
 id: SCEN-the-break-threshold-sets-the-exit-code
 type: scenario
 ---
-Given the example project scoring 67.3%, when break is 90 then mutalog run exits with 1, and when break is 50 it exits with 0.
+Given the example project scoring 67.3%, when the user runs mutalog run with break 90 it exits with 1 and with break 50 it exits with 0; given a project with no mutant to score and break 50, the run exits with 1 and says no mutants were scored.
 
 ## Context
 

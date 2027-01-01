@@ -16,7 +16,7 @@ proof_contract:
     file: pack.pl
     functor: requires/1
   proves:
-    - CLAIM-F41496DB7B7BFFCA
+    - CLAIM-07202C2C0495ACC1
 origin:
   kind: agent
   recorded_at: '2026-11-02T14:28:40.589Z'

@@ -747,11 +747,12 @@ symbols:
     title: break_code
     sourceFile: prolog/mutalog.pl
     symbol_role: behavioral
+    status: active
     relationships:
-      - type: implements
-        target: REQ-AUTO-B6447158DD93403B
       - type: covered_by
         target: TEST-e2e-break-threshold-sets-the-exit-code
+      - type: implements
+        target: REQ-run-fails-an-unmet-break-threshold
   - id: SYM-mutalog-run-code
     title: run_code
     sourceFile: prolog/mutalog.pl
@@ -763,9 +764,9 @@ symbols:
       - type: covered_by
         target: TEST-e2e-mostly-compile-errors-fails-the-break
       - type: implements
-        target: REQ-AUTO-B6447158DD93403B
-      - type: implements
         target: REQ-mostly-compile-errors-fail-break
+      - type: implements
+        target: REQ-run-fails-an-unmet-break-threshold
   - id: SYM-test-e2e-html-report-is-self-contained
     title: html_report_is_self_contained
     sourceFile: test/test_e2e.plt
@@ -839,8 +840,6 @@ symbols:
         target: REQ-AUTO-957337CBB4A00275
       - type: covered_by
         target: TEST-e2e-installs-as-a-pack
-      - type: implements
-        target: REQ-AUTO-674E6097A8013135
       - type: covered_by
         target: TEST-e2e-pack-needs-only-swi-prolog
       - type: covered_by
@@ -879,11 +878,12 @@ symbols:
     sourceFile: bin/mutalog
     symbol_role: behavioral
     granularity_reason: config-artifact
+    status: active
     relationships:
-      - type: implements
-        target: REQ-AUTO-E3EDF783E91FB673
       - type: covered_by
         target: TEST-e2e-pack-has-no-node-dependency
+      - type: implements
+        target: REQ-pack-needs-only-swi-prolog-9
   - id: SYM-test-e2e-release-check-requires-a-changelog-section
     title: release_check_requires_a_changelog_section
     sourceFile: test/test_e2e.plt
@@ -1428,13 +1428,14 @@ symbols:
     title: requires/1
     sourceFile: pack.pl
     symbol_role: behavioral
+    status: active
     relationships:
-      - type: implements
-        target: REQ-AUTO-674E6097A8013135
       - type: covered_by
         target: TEST-cert-pack-requires-only-swi-prolog-9
       - type: covered_by
         target: TEST-e2e-pack-needs-only-swi-prolog
+      - type: implements
+        target: REQ-pack-needs-only-swi-prolog-9
   - id: SYM-run-try-mutant
     title: try_mutant/9
     sourceFile: prolog/mutalog/run.pl

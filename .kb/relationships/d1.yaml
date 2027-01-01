@@ -27,3 +27,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-9edc3cc9317b
+  - type: assumes
+    from: SCEN-refuse-the-pack-needs-something-outside-swi-prolog
+    to: FACT-NEG-pack-needs-more-than-swi-prolog
+    created_at: 2027-01-01T09:50:11.341Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4076431c668d
+  - type: verified_by
+    from: SCEN-refuse-the-pack-needs-something-outside-swi-prolog
+    to: TEST-e2e-pack-needs-only-swi-prolog
+    created_at: 2027-01-01T09:50:11.355Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-44c57dc5eae8
+  - type: verified_by
+    from: SCEN-refuse-the-pack-needs-something-outside-swi-prolog
+    to: TEST-e2e-pack-has-no-node-dependency
+    created_at: 2027-01-01T09:50:11.358Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4cc3e3517112

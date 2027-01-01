@@ -516,7 +516,14 @@ test(break_threshold_sets_the_exit_code) :-
     assertion(Below == 1),
     write_file(Config, "mutate([\"src/*.pl\"]).\ntests([\"test/*.plt\"]).\ntimeout_ms(1000).\nthresholds(high(80), low(60), break(50)).\n"),
     mutalog(Dir, [run, '--reporters', clear_text], Above, _),
-    assertion(Above == 0).
+    assertion(Above == 0),
+    new_dir(Empty),
+    write_in(Empty, 'src/e.pl', ":- module(e, [e/1]).\ne(a).\n"),
+    write_in(Empty, 'test/e.plt', ":- use_module('../src/e').\n:- begin_tests(e).\ntest(e) :- e(a).\n:- end_tests(e).\n"),
+    write_in(Empty, 'mutalog.config.pl', "mutate([\"src/*.pl\"]).\nthresholds(high(80), low(60), break(50)).\n"),
+    mutalog(Empty, [run, '--reporters', clear_text], Unscored, _, Err),
+    assertion(Unscored == 1),
+    assertion(sub_string(Err, _, _, _, "no mutants were scored")).
 
 %   A mutated module that another mutated module imports. Each mutant
 %   is loaded over the previous one in the same worker, and every one

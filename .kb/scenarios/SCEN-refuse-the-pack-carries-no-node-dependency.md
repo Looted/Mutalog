@@ -1,6 +1,6 @@
 ---
 title: The pack carries no Node dependency
-status: active
+status: deprecated
 expects: rejection
 origin:
   kind: agent

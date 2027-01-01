@@ -1,6 +1,6 @@
 ---
 title: The pack needs Node
-status: active
+status: deprecated
 fact_kind: property_value
 subject_key: packaging.keep_node_dependency
 property_key: keep_mutalog_pure_swi_prolog_with_no_node_dependency

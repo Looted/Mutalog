@@ -20,3 +20,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-e39b4b1dcc17
+  - type: implements
+    from: SYM-bin-mutalog
+    to: REQ-pack-needs-only-swi-prolog-9
+    created_at: 2027-01-01T09:50:18.541Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e4002e48e200

@@ -1,6 +1,6 @@
 ---
 title: Packaging Keep Node Dependency
-status: active
+status: deprecated
 text_ref: plan:open-decisions/language-of-the-tool
 tags:
   - strict-modeling

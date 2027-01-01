@@ -1,6 +1,6 @@
 ---
 title: Packaging must keep Mutalog pure SWI-Prolog with no Node dependency.
-status: open
+status: closed
 text_ref: plan:open-decisions/language-of-the-tool
 tags:
   - strict-modeling
@@ -27,8 +27,9 @@ semantic_inventory:
 rationale: Prolog users can install it without the Node ecosystem.
 origin:
   kind: import
-  ref: plan:open-decisions/language-of-the-tool
+  ref: 'Piotr, 2027-01-01, project chat: "1-3 is fine", approving: "2. Merge "no Node dependency" into "only SWI-Prolog 9.0+", and make the exit code rule cover runs where no mutant was scored."'
   recorded_at: '2026-10-29T16:05:41.530Z'
+  approved_by: Piotr Franczyk
 firmness: firm
 required_evidence: asserted
 id: REQ-AUTO-E3EDF783E91FB673
