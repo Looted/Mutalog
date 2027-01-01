@@ -24,20 +24,20 @@ id: TEST-cert-pack-requires-only-swi-prolog-9
 type: test
 proof_receipts:
   - version: kibi.proof-receipt.v2
-    receipt_id: PR-399a3faabeee2140e9219d54
+    receipt_id: PR-4593272921c73f6e205fd0f7
     test_id: TEST-cert-pack-requires-only-swi-prolog-9
     scope: integration
     outcome: passed
-    code_snapshot: 0fabdfcbeb7d8f0b3ffb789ad4f980e760c77043984694a57fe914533dd44b23
+    code_snapshot: d13b2408d9ace479c1ff11b8b84416b6aecb94a91fa0d9cce4846278725e2c30
     environment_hash: 0cc9b1056827c082ba7fde13e12a6fc34fc4f1aaab90a190610d3107646ae956
-    started_at: '2026-12-31T19:34:52.003Z'
-    finished_at: '2026-12-31T19:35:28.866Z'
-    artifact_digest: e561cbc76c7d7589b4e118b894dc3f6bbccc4f02bfd1da99c88ffb14fd04778d
-    contract_hash: 0ea85ea86df1931b8f803940d27c1b6a2c783f57d19bff81ba479b7e49fc986c
-    binding_hash: bdad03c457d9b3fecbcb992a4e38229ea5ca967374eb50191b44faa7107e56e4
-    fingerprint: 804e6e868e8dbfb2a3f23dcb5ae73a149f99833b9eaf79ad7eeba3443c996732
+    started_at: '2027-01-01T10:04:45.483Z'
+    finished_at: '2027-01-01T10:05:49.886Z'
+    artifact_digest: 7aab71a2368cbaa2f6d48909f6005eca227deb20b63c3e312c1588e3963e0c6f
+    contract_hash: 7da646956531de27e00919eecd5f1b56667cf70bd490cf5fc654578188b45490
+    binding_hash: 0de96764ed62e9d2bb862a5dcd4019e7a4a92c6149bd5ada4e646f897ca8fcc6
+    fingerprint: 854a33933277f5edf9a4315bb3d559cefbac31d5a20e54050d930d641e1ed361
     fingerprint_components:
-      contract: 0ea85ea86df1931b8f803940d27c1b6a2c783f57d19bff81ba479b7e49fc986c
+      contract: 7da646956531de27e00919eecd5f1b56667cf70bd490cf5fc654578188b45490
       integration: c737391e036529661d1133ede485cc0c7e0cd44f13a68e4ca3ca4ce96e583b98
       command: c9ec4783a29134c6c0d1c8e48e18a94e22343779b220e65da267bcaebe14f40b
       bindings: 4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945
@@ -75,9 +75,9 @@ proof_receipts:
           - prolog>='9.0.0'
     certificate_digest: 9c01dc4053c4fc8922ace48b74a3839d721e5a09a9d7c17f0382a925fbd651a3
     claim_bindings:
-      - claim_key: CLAIM-F41496DB7B7BFFCA
-        requirement_id: REQ-AUTO-674E6097A8013135
-        fact_id: FACT-PROP-3684404D80072C40
+      - claim_key: CLAIM-07202C2C0495ACC1
+        requirement_id: REQ-pack-needs-only-swi-prolog-9
+        fact_id: FACT-PROP-pack-requires-prolog-9
         binding: derived
         scope: source
         obligation:

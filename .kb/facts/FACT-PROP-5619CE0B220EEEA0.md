@@ -1,6 +1,6 @@
 ---
 title: Write Mutation Html As One Self Contained Page That Needs No Network Access required
-status: active
+status: deprecated
 text_ref: readme:README.md#L69
 tags:
   - strict-modeling

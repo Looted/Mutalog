@@ -1,6 +1,6 @@
 ---
 title: A mutant with a short limit starts before one with a longer limit
-status: active
+status: deprecated
 fact_kind: property_value
 subject_key: scheduler.start_limits_first
 property_key: start_the_mutants_with_the_longest_limits_first

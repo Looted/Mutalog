@@ -24,15 +24,15 @@ id: TEST-version-step-runs-sync-version
 type: test
 proof_receipts:
   - version: kibi.proof-receipt.v2
-    receipt_id: PR-d844050d51fcbade703da6ad
+    receipt_id: PR-8f77c54fc5fdfd67a9f2b8b9
     test_id: TEST-version-step-runs-sync-version
     scope: integration
     outcome: passed
-    code_snapshot: 0fabdfcbeb7d8f0b3ffb789ad4f980e760c77043984694a57fe914533dd44b23
+    code_snapshot: d13b2408d9ace479c1ff11b8b84416b6aecb94a91fa0d9cce4846278725e2c30
     environment_hash: 0cc9b1056827c082ba7fde13e12a6fc34fc4f1aaab90a190610d3107646ae956
-    started_at: '2026-12-31T19:34:52.003Z'
-    finished_at: '2026-12-31T19:35:28.866Z'
-    artifact_digest: e561cbc76c7d7589b4e118b894dc3f6bbccc4f02bfd1da99c88ffb14fd04778d
+    started_at: '2027-01-01T10:04:45.483Z'
+    finished_at: '2027-01-01T10:05:49.886Z'
+    artifact_digest: 7aab71a2368cbaa2f6d48909f6005eca227deb20b63c3e312c1588e3963e0c6f
     contract_hash: 86bb25c01c98b0d985bb923d2a192cfdcc8eb7fdcba6559df80c7d56f61bbe1b
     binding_hash: a768eb5e06a5cf06ae2bfe00abf4556d2888ae87cc7722d67de37b26b4f79af8
     fingerprint: 4abc94ee4a258b582c5e6d8827758df8f56f91a4eb96d18a91d71043c72e45cb

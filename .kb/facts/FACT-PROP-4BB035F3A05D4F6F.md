@@ -1,6 +1,6 @@
 ---
 title: Exits 1 When Most Mutants Do Not Load And Break Is Above 0 = true
-status: active
+status: deprecated
 text_ref: mcp://kibi/model-requirement
 tags:
   - strict-modeling

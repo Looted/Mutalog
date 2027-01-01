@@ -1,6 +1,6 @@
 ---
 title: Print The Mutants Without Running Anything For Mutalog List required
-status: active
+status: deprecated
 text_ref: readme:README.md#L47
 tags:
   - strict-modeling

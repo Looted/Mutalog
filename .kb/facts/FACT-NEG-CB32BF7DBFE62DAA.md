@@ -1,6 +1,6 @@
 ---
 title: The HTML report needs network access
-status: active
+status: deprecated
 fact_kind: property_value
 subject_key: reporter.write_mutation_html
 property_key: write_mutation_html_as_one_self_contained_page_that_needs_no_network_access

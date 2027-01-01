@@ -1,6 +1,6 @@
 ---
 title: Mutants of two modules that export the same name fail to load
-status: active
+status: deprecated
 fact_kind: property_value
 subject_key: worker.reload_same_export_names
 property_key: loads_mutants_of_modules_exporting_the_same_name

@@ -1,6 +1,6 @@
 ---
 title: Runner Worker
-status: active
+status: deprecated
 text_ref: readme:README.md#L134
 tags:
   - strict-modeling

@@ -1,6 +1,6 @@
 ---
 title: Cli Re Run Chosen Mutants
-status: active
+status: deprecated
 text_ref: readme:README.md#L45
 tags:
   - strict-modeling

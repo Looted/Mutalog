@@ -1,6 +1,6 @@
 ---
 title: Cli Print The Mutants
-status: active
+status: deprecated
 text_ref: readme:README.md#L47
 tags:
   - strict-modeling

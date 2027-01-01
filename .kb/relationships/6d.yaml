@@ -1,18 +1,4 @@
 relationships:
-  - id: rel-6325f4ec6d5c
-    type: constrains
-    from: REQ-AUTO-CB32BF7DBFE62DAA
-    to: FACT-SUBJECT-86EA9A1515D387C3
-    created_at: "2026-10-29T16:05:37.860Z"
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-  - type: requires_property
-    from: REQ-AUTO-CB32BF7DBFE62DAA
-    to: FACT-PROP-5619CE0B220EEEA0
-    created_at: 2026-10-29T16:05:37.860Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-002f7399ff8d
   - type: specified_by
     from: REQ-AUTO-CB32BF7DBFE62DAA
     to: SCEN-the-html-report-needs-no-network
@@ -20,20 +6,6 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-66cc351f7e17
-  - type: constrains
-    from: REQ-mostly-compile-errors-fail-break
-    to: FACT-SUBJECT-661197B80F0F7C83
-    created_at: 2026-10-29T19:06:21.293Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-2dce9156d3d3
-  - type: requires_property
-    from: REQ-mostly-compile-errors-fail-break
-    to: FACT-PROP-4BB035F3A05D4F6F
-    created_at: 2026-10-29T19:06:21.304Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-ce487aece190
   - type: specified_by
     from: REQ-mostly-compile-errors-fail-break
     to: SCEN-a-run-where-most-mutants-do-not-load-fails-the-break-threshold
@@ -55,3 +27,31 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-42c66f1a4df3
+  - type: requires_property
+    from: REQ-mostly-compile-errors-fail-break
+    to: FACT-PROP-run-exit-code-fails-mostly-compile-errors
+    created_at: 2027-01-01T10:02:23.431Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-46da083e03d3
+  - type: constrains
+    from: REQ-mostly-compile-errors-fail-break
+    to: FACT-SUBJECT-run-exit-code
+    created_at: 2027-01-01T10:02:23.445Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8db455f9e8d4
+  - type: requires_property
+    from: REQ-AUTO-CB32BF7DBFE62DAA
+    to: FACT-PROP-report-html-self-contained
+    created_at: 2027-01-01T10:02:33.325Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-0485d7d3e434
+  - type: constrains
+    from: REQ-AUTO-CB32BF7DBFE62DAA
+    to: FACT-SUBJECT-report-html
+    created_at: 2027-01-01T10:02:33.334Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-f7963cd4417c

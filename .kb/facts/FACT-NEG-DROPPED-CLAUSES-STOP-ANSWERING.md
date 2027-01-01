@@ -1,6 +1,6 @@
 ---
 title: A dropped clause still answers calls after the mutant loads
-status: active
+status: deprecated
 fact_kind: property_value
 subject_key: worker.drop_stale_clauses
 property_key: dropped_clauses_stop_answering_after_reload

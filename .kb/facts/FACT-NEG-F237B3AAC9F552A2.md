@@ -1,6 +1,6 @@
 ---
 title: A directive, DCG rule, CHR rule or test is mutated
-status: active
+status: deprecated
 fact_kind: property_value
 subject_key: generator.mutate_chr_rules
 property_key: mutate_directives_dcg_rules_chr_rules_or_anything_inside_begin_tests_end_tests

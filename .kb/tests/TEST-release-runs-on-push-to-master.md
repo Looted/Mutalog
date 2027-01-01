@@ -24,15 +24,15 @@ id: TEST-release-runs-on-push-to-master
 type: test
 proof_receipts:
   - version: kibi.proof-receipt.v2
-    receipt_id: PR-59d642f1b7ee72f864dc7615
+    receipt_id: PR-c53a708a261a2921dd9958dc
     test_id: TEST-release-runs-on-push-to-master
     scope: integration
     outcome: passed
-    code_snapshot: 0fabdfcbeb7d8f0b3ffb789ad4f980e760c77043984694a57fe914533dd44b23
+    code_snapshot: d13b2408d9ace479c1ff11b8b84416b6aecb94a91fa0d9cce4846278725e2c30
     environment_hash: 0cc9b1056827c082ba7fde13e12a6fc34fc4f1aaab90a190610d3107646ae956
-    started_at: '2026-12-31T19:34:52.003Z'
-    finished_at: '2026-12-31T19:35:28.866Z'
-    artifact_digest: e561cbc76c7d7589b4e118b894dc3f6bbccc4f02bfd1da99c88ffb14fd04778d
+    started_at: '2027-01-01T10:04:45.483Z'
+    finished_at: '2027-01-01T10:05:49.886Z'
+    artifact_digest: 7aab71a2368cbaa2f6d48909f6005eca227deb20b63c3e312c1588e3963e0c6f
     contract_hash: b236576c6b2a1a5d1063eb18b50879dc9816993595cca7862f95aefcdd49c449
     binding_hash: 7c4aa110ca87896ef6a1e57898ee26802cdccbab42a8fa2a85cfa0c27630cf05
     fingerprint: 232ab9c36df99e832c9c2cfa3e82d13f47b011751da0f20cdc96d86c1e9e55ea

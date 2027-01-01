@@ -1,18 +1,4 @@
 relationships:
-  - id: rel-28bc3b1ccb85
-    type: constrains
-    from: REQ-dropped-clauses-stop-answering
-    to: FACT-SUBJECT-4B7EAF99301B76CE
-    created_at: '2026-10-29T19:06:27.326Z'
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-  - type: requires_property
-    from: REQ-dropped-clauses-stop-answering
-    to: FACT-PROP-3BB81498BA54BB25
-    created_at: 2026-10-29 19:06:27.326000+00:00
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-060fe7b18a1f
   - type: specified_by
     from: REQ-dropped-clauses-stop-answering
     to: SCEN-a-clause-that-a-mutant-drops-stops-answering-after-the-reload
@@ -34,13 +20,6 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-2fbcf13375be
-  - type: assumes
-    from: SCEN-refuse-two-modules-exporting-the-same-name-cause-no-compile-er
-    to: FACT-NEG-SAME-EXPORT-NAMES-LOAD
-    created_at: 2026-11-02T11:36:56.276Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-2c966c395291
   - type: supersedes
     from: REQ-pack-needs-only-swi-prolog-9
     to: REQ-AUTO-674E6097A8013135
@@ -90,3 +69,24 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-17d34cab2906
+  - type: assumes
+    from: SCEN-refuse-two-modules-exporting-the-same-name-cause-no-compile-er
+    to: FACT-NEG-worker-reload-same-export-names-clash
+    created_at: 2027-01-01T10:03:04.466Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-5a9922039aef
+  - type: requires_property
+    from: REQ-dropped-clauses-stop-answering
+    to: FACT-PROP-worker-reload-drops-stale-clauses
+    created_at: 2027-01-01T10:03:11.161Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-29f52cf3a733
+  - type: constrains
+    from: REQ-dropped-clauses-stop-answering
+    to: FACT-SUBJECT-874A84BA12A35B13
+    created_at: 2027-01-01T10:03:11.172Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-05c9309e059d

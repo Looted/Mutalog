@@ -1,6 +1,6 @@
 ---
 title: A crashing mutant is retried more often than retries allows
-status: active
+status: deprecated
 fact_kind: property_value
 subject_key: scheduler.retry_a_mutant
 property_key: retry_a_mutant_that_crashes_its_worker_on_a_fresh_worker_up_to_retries_times

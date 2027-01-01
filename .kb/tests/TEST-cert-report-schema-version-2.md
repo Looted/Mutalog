@@ -23,15 +23,15 @@ id: TEST-cert-report-schema-version-2
 type: test
 proof_receipts:
   - version: kibi.proof-receipt.v2
-    receipt_id: PR-e0dada303eb381382e7b5099
+    receipt_id: PR-ef116576329258478ddd0ff9
     test_id: TEST-cert-report-schema-version-2
     scope: integration
     outcome: passed
-    code_snapshot: 0fabdfcbeb7d8f0b3ffb789ad4f980e760c77043984694a57fe914533dd44b23
+    code_snapshot: d13b2408d9ace479c1ff11b8b84416b6aecb94a91fa0d9cce4846278725e2c30
     environment_hash: 0cc9b1056827c082ba7fde13e12a6fc34fc4f1aaab90a190610d3107646ae956
-    started_at: '2026-12-31T19:34:52.003Z'
-    finished_at: '2026-12-31T19:35:28.866Z'
-    artifact_digest: e561cbc76c7d7589b4e118b894dc3f6bbccc4f02bfd1da99c88ffb14fd04778d
+    started_at: '2027-01-01T10:04:45.483Z'
+    finished_at: '2027-01-01T10:05:49.886Z'
+    artifact_digest: 7aab71a2368cbaa2f6d48909f6005eca227deb20b63c3e312c1588e3963e0c6f
     contract_hash: a60513eb4a17845e050ff6363e0d9a3a19d82163028800900598155aa8e2d1a8
     binding_hash: ad8a836bac2fa400f08418c797498c2dd487140be3e8ed629ac73a5e8946d7c7
     fingerprint: 88b1e6a635f8fcdc2d1c0d10e6586e566ba1270f25087a2b15e3e48fd930b093

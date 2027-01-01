@@ -1,6 +1,6 @@
 ---
 title: mutation.json does not follow schema version 2
-status: active
+status: deprecated
 fact_kind: property_value
 subject_key: reporter.write_version_2
 property_key: write_mutation_json_in_the_open_mutation_testing_report_schema_format_schema_version_2

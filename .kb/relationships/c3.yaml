@@ -1,11 +1,4 @@
 relationships:
-  - id: rel-8b5d56d4eafa
-    type: assumes
-    from: SCEN-refuse-the-html-report-loads-nothing-from-the-network
-    to: FACT-NEG-CB32BF7DBFE62DAA
-    created_at: "2026-11-02T11:32:20.540Z"
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
   - type: verified_by
     from: SCEN-refuse-the-html-report-loads-nothing-from-the-network
     to: TEST-e2e-html-report-is-self-contained
@@ -13,3 +6,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-9c7928de3094
+  - type: assumes
+    from: SCEN-refuse-the-html-report-loads-nothing-from-the-network
+    to: FACT-NEG-report-html-needs-network
+    created_at: 2027-01-01T10:02:35.374Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-372fdf40a110

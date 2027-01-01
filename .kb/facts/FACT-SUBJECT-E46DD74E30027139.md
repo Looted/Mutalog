@@ -1,6 +1,6 @@
 ---
 title: Project Name Specific Downstream
-status: active
+status: deprecated
 text_ref: agents:AGENTS.md#L3
 tags:
   - strict-modeling

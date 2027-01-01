@@ -1,6 +1,6 @@
 ---
 title: The run goes on to the mutants after a test fails in the dry run
-status: active
+status: deprecated
 fact_kind: property_value
 subject_key: runner.dry_run
 property_key: stop_the_run_when_a_test_fails_because_mutants_can_only_be_judged_against_a_green_suite

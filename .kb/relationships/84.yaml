@@ -27,13 +27,6 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-7605d308f05f
-  - type: assumes
-    from: SCEN-refuse-a-dropped-clause-cannot-answer-for-the-mutant
-    to: FACT-NEG-DROPPED-CLAUSES-STOP-ANSWERING
-    created_at: 2026-11-02T11:36:21.598Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-a9095e5ff91e
   - type: implements
     from: SYM-pack-requires
     to: REQ-pack-needs-only-swi-prolog-9
@@ -41,3 +34,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-a791a3b2ce0f
+  - type: assumes
+    from: SCEN-refuse-a-dropped-clause-cannot-answer-for-the-mutant
+    to: FACT-NEG-worker-reload-keeps-dropped-clauses
+    created_at: 2027-01-01T10:03:13.124Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8d5651a3a685

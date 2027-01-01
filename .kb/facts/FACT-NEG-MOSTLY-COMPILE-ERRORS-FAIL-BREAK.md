@@ -1,6 +1,6 @@
 ---
 title: A run where most mutants do not load passes the break threshold
-status: active
+status: deprecated
 fact_kind: property_value
 subject_key: reporter.fail_mostly_compile_errors
 property_key: exits_1_when_most_mutants_do_not_load_and_break_is_above_0

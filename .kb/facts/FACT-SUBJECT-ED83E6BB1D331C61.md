@@ -1,6 +1,6 @@
 ---
 title: Generator Mutate Chr Rules
-status: active
+status: deprecated
 text_ref: readme:README.md#L126
 tags:
   - strict-modeling

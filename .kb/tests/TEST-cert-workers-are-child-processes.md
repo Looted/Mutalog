@@ -26,20 +26,20 @@ id: TEST-cert-workers-are-child-processes
 type: test
 proof_receipts:
   - version: kibi.proof-receipt.v2
-    receipt_id: PR-47d18a70f5accc932390a6a6
+    receipt_id: PR-c67b8786d97239ec1521b267
     test_id: TEST-cert-workers-are-child-processes
     scope: integration
     outcome: passed
-    code_snapshot: 0fabdfcbeb7d8f0b3ffb789ad4f980e760c77043984694a57fe914533dd44b23
+    code_snapshot: d13b2408d9ace479c1ff11b8b84416b6aecb94a91fa0d9cce4846278725e2c30
     environment_hash: 0cc9b1056827c082ba7fde13e12a6fc34fc4f1aaab90a190610d3107646ae956
-    started_at: '2026-12-31T19:34:52.003Z'
-    finished_at: '2026-12-31T19:35:28.866Z'
-    artifact_digest: e561cbc76c7d7589b4e118b894dc3f6bbccc4f02bfd1da99c88ffb14fd04778d
-    contract_hash: 23b79ffb86827ea3c3c767b8b4d51547a3867f9576406af5b3e02ea5ca183ca5
-    binding_hash: 996b1f4f48730b9d69956c9547602b8e0848527e4aeecdfc0eca1af94e8cd036
-    fingerprint: 4ec5a82e3d1a4536f9ed8d2c3f7fe5a2822378bc101396b5ce3e3ca34a32f38a
+    started_at: '2027-01-01T10:04:45.483Z'
+    finished_at: '2027-01-01T10:05:49.886Z'
+    artifact_digest: 7aab71a2368cbaa2f6d48909f6005eca227deb20b63c3e312c1588e3963e0c6f
+    contract_hash: 2c0843eb579b9b533c526a28bbbb857b206e1b016443e865c9a6f38a9305460c
+    binding_hash: 033e7d6b7ae26917d9921fa9047993efece2751836a719c6c22b059a346192af
+    fingerprint: 15291435b02715521effab032dc17c75448fd893d9ed642d75de73c5df0d3071
     fingerprint_components:
-      contract: 23b79ffb86827ea3c3c767b8b4d51547a3867f9576406af5b3e02ea5ca183ca5
+      contract: 2c0843eb579b9b533c526a28bbbb857b206e1b016443e865c9a6f38a9305460c
       integration: c737391e036529661d1133ede485cc0c7e0cd44f13a68e4ca3ca4ce96e583b98
       command: c9ec4783a29134c6c0d1c8e48e18a94e22343779b220e65da267bcaebe14f40b
       bindings: 4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945
@@ -214,9 +214,9 @@ proof_receipts:
           - write_term/3
     certificate_digest: ed561402fb91af37ca8b98893d20c2721b75e1829ce9b8756f15407bd7d07fd5
     claim_bindings:
-      - claim_key: CLAIM-31AEF4005052471E
-        requirement_id: REQ-AUTO-43894D6940BD6965
-        fact_id: FACT-PROP-3538AD07C01339E4
+      - claim_key: CLAIM-674EBE935F0CFE63
+        requirement_id: REQ-mutants-run-in-child-processes
+        fact_id: FACT-PROP-worker-start-calls-process-create
         binding: derived
         scope: source
         obligation:
