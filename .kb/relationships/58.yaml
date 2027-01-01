@@ -1,0 +1,29 @@
+relationships:
+  - id: rel-5deaef783738
+    type: supersedes
+    from: REQ-config-keys-are-optional
+    to: REQ-AUTO-CE1F43687FF92977
+    created_at: "2027-01-01T09:54:52.939Z"
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+  - type: constrains
+    from: REQ-config-keys-are-optional
+    to: FACT-SUBJECT-0B6A19546E65CB65
+    created_at: 2027-01-01T09:54:52.940Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-1b364e9fafaf
+  - type: specified_by
+    from: REQ-config-keys-are-optional
+    to: SCEN-every-config-key-is-optional
+    created_at: 2027-01-01T09:54:52.952Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e2d5d8c4a9e6
+  - type: requires_property
+    from: REQ-config-keys-are-optional
+    to: FACT-PROP-config-keys-optional
+    created_at: 2027-01-01T09:54:52.954Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-de40b555c5b3

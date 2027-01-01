@@ -8,25 +8,11 @@ relationships:
     id: rel-0160725a83c6
   - type: relates_to
     from: ADR-runner-two-level-time-limits
-    to: REQ-AUTO-A94EF4A2296AFF54
-    created_at: 2026-10-29 16:05:48.332000+00:00
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-24e3a75cdad7
-  - type: relates_to
-    from: ADR-runner-two-level-time-limits
     to: REQ-AUTO-8FA9AE813FAC53CA
     created_at: 2026-10-29 16:05:48.337000+00:00
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-4049ef8c4cc7
-  - type: specified_by
-    from: REQ-AUTO-CE1F43687FF92977
-    to: SCEN-the-config-file-is-optional-and-read-when-present
-    created_at: 2026-10-29 17:53:19.118000+00:00
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-ecedc725273f
   - type: constrains
     from: REQ-AUTO-CE1F43687FF92977
     to: FACT-SUBJECT-0B6A19546E65CB65
@@ -41,3 +27,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-4bcf29188d56
+  - type: relates_to
+    from: ADR-runner-two-level-time-limits
+    to: REQ-controller-hard-limit-is-10-seconds-late
+    created_at: 2027-01-01T09:57:31.688Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-448b3f1bc3f1
+  - type: relates_to
+    from: ADR-runner-two-level-time-limits
+    to: REQ-controller-replaces-a-late-worker
+    created_at: 2027-01-01T09:57:31.696Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-28cd222c85dc

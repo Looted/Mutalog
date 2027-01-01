@@ -6,10 +6,45 @@ relationships:
     created_at: "2026-10-29T17:52:32.613Z"
     created_by: kibi/upsert
     source: mcp://kibi/upsert
-  - type: verified_by
-    from: SCEN-the-config-file-is-optional-and-read-when-present
-    to: TEST-cert-every-config-key-is-optional
-    created_at: 2026-11-02T12:15:35.052Z
+  - type: implements
+    from: SYM-config-known-key
+    to: REQ-config-keys-are-optional
+    created_at: 2027-01-01T09:55:01.844Z
     created_by: kibi/upsert
     source: mcp://kibi/upsert
-    id: rel-ff20de74d9ab
+    id: rel-606acb404112
+  - type: supersedes
+    from: REQ-worker-loads-the-project-once
+    to: REQ-AUTO-43894D6940BD6965
+    created_at: 2027-01-01T09:58:26.089Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-58de1139cf11
+  - type: constrains
+    from: REQ-worker-loads-the-project-once
+    to: FACT-SUBJECT-worker-project-load
+    created_at: 2027-01-01T09:58:26.102Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-eafe39f8df78
+  - type: specified_by
+    from: REQ-worker-loads-the-project-once
+    to: SCEN-a-worker-loads-the-project-once
+    created_at: 2027-01-01T09:58:26.105Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-328b33892b55
+  - type: specified_by
+    from: REQ-worker-loads-the-project-once
+    to: SCEN-refuse-a-worker-loads-the-project-for-each-mutant
+    created_at: 2027-01-01T09:58:26.108Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-bfbca8ef31a2
+  - type: requires_property
+    from: REQ-worker-loads-the-project-once
+    to: FACT-PROP-worker-loads-project-once
+    created_at: 2027-01-01T09:58:26.111Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8d147fa942a3

@@ -1,11 +1,4 @@
 relationships:
-  - id: rel-b9e2e826b0ea
-    type: relates_to
-    from: ADR-runner-child-process-workers
-    to: REQ-AUTO-43894D6940BD6965
-    created_at: "2026-10-29T16:05:45.705Z"
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
   - type: verified_by
     from: SCEN-a-mutant-that-halts-its-worker-does-not-stop-the-run
     to: TEST-e2e-crash-is-isolated-in-a-worker-process
@@ -20,3 +13,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-e89657ec5726
+  - type: relates_to
+    from: ADR-runner-child-process-workers
+    to: REQ-mutants-run-in-child-processes
+    created_at: 2027-01-01T09:58:33.022Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-bb371294d7c3
+  - type: relates_to
+    from: ADR-runner-child-process-workers
+    to: REQ-worker-loads-the-project-once
+    created_at: 2027-01-01T09:58:33.029Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-8658abf6d6a0

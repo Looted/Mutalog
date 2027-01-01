@@ -1,0 +1,8 @@
+relationships:
+  - id: rel-1da77c67d68b
+    type: implements
+    from: SYM-run-try-mutant
+    to: REQ-controller-hard-limit-is-10-seconds-late
+    created_at: "2027-01-01T09:57:27.013Z"
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert

@@ -1,0 +1,15 @@
+relationships:
+  - id: rel-192299d47769
+    type: implements
+    from: SYM-worker-run-mutant-tests
+    to: REQ-worker-stops-at-the-first-failing-test
+    created_at: "2027-01-01T09:55:58.775Z"
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+  - type: covered_by
+    from: SYM-worker-run-mutant-tests
+    to: TEST-e2e-stops-at-the-first-failing-test
+    created_at: 2027-01-01T09:55:58.776Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-44b72154d0f8

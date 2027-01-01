@@ -29,15 +29,22 @@ relationships:
     id: rel-7e140a98d20d
   - type: specified_by
     from: REQ-AUTO-ECC62318E485FD92
-    to: SCEN-a-mutant-runs-only-the-tests-that-cover-it
-    created_at: 2026-10-29T17:53:24.896Z
-    created_by: kibi/upsert
-    source: mcp://kibi/upsert
-    id: rel-ab57ad4cd0e5
-  - type: specified_by
-    from: REQ-AUTO-ECC62318E485FD92
     to: SCEN-refuse-a-mutant-does-not-run-tests-that-never-entered-it
     created_at: 2026-11-02T11:32:28.220Z
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-2ddc8fdb096d
+  - type: implements
+    from: SYM-run-replace-worker
+    to: REQ-controller-replaces-a-late-worker
+    created_at: 2027-01-01T09:57:30.575Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-b028b5edfbc0
+  - type: covered_by
+    from: SYM-run-replace-worker
+    to: TEST-e2e-hard-limit-replaces-the-worker
+    created_at: 2027-01-01T09:57:30.582Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-984e56767090

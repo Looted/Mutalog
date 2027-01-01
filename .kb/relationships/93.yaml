@@ -1,0 +1,36 @@
+relationships:
+  - id: rel-66c0d99343b4
+    type: supersedes
+    from: REQ-controller-replaces-a-late-worker
+    to: REQ-AUTO-A94EF4A2296AFF54
+    created_at: "2027-01-01T09:57:21.490Z"
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+  - type: constrains
+    from: REQ-controller-replaces-a-late-worker
+    to: FACT-SUBJECT-7F09069353CD5184
+    created_at: 2027-01-01T09:57:21.491Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-06317ce261c6
+  - type: specified_by
+    from: REQ-controller-replaces-a-late-worker
+    to: SCEN-a-late-worker-is-replaced
+    created_at: 2027-01-01T09:57:21.503Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-7e8d8998f189
+  - type: specified_by
+    from: REQ-controller-replaces-a-late-worker
+    to: SCEN-refuse-a-late-worker-is-not-replaced
+    created_at: 2027-01-01T09:57:21.506Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-a32539dbf9d6
+  - type: requires_property
+    from: REQ-controller-replaces-a-late-worker
+    to: FACT-PROP-hard-limit-replaces-late-worker
+    created_at: 2027-01-01T09:57:21.508Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-80dd337066ad

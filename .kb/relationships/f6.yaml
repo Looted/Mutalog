@@ -1,0 +1,8 @@
+relationships:
+  - id: rel-eded9538cbfa
+    type: implements
+    from: SYM-run-hard-limit-margin
+    to: REQ-controller-hard-limit-is-10-seconds-late
+    created_at: "2027-01-01T09:57:25.499Z"
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert

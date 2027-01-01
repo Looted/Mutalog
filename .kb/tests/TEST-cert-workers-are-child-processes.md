@@ -18,7 +18,7 @@ proof_contract:
       - prolog/mutalog/run.pl
     extract: calls
   proves:
-    - CLAIM-31AEF4005052471E
+    - CLAIM-674EBE935F0CFE63
 origin:
   kind: agent
   recorded_at: '2026-11-02T11:28:42.343Z'

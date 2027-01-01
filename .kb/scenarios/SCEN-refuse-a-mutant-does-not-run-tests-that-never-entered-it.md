@@ -1,6 +1,6 @@
 ---
 title: A mutant does not run tests that never entered it
-status: active
+status: deprecated
 expects: rejection
 origin:
   kind: agent

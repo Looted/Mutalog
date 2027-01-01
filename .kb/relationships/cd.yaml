@@ -1,0 +1,15 @@
+relationships:
+  - id: rel-63cb76f53d28
+    type: implements
+    from: SYM-client-worker-kill
+    to: REQ-controller-replaces-a-late-worker
+    created_at: "2027-01-01T09:57:29.070Z"
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+  - type: covered_by
+    from: SYM-client-worker-kill
+    to: TEST-e2e-hard-limit-replaces-the-worker
+    created_at: 2027-01-01T09:57:29.071Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-947798c990f8

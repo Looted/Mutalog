@@ -27,3 +27,10 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-a990f409d531
+  - type: implements
+    from: SYM-config-load-config
+    to: REQ-config-file-is-optional
+    created_at: 2027-01-01T09:54:56.225Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e55a4bd9a907

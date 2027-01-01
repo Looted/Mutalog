@@ -13,6 +13,30 @@
 #   coordinate entry at all and is reported as failed; add symbol_role and
 #   granularity_reason to opt it into the coarse fallback.
 symbols:
+  - id: SYM-test-e2e-worker-loads-the-project-once
+    title: worker_loads_the_project_once
+    sourceFile: test/test_e2e.plt
+    symbol_role: test
+    granularity_reason: test-suite
+    relationships:
+      - type: executable_for
+        target: TEST-e2e-worker-loads-the-project-once
+  - id: SYM-test-e2e-hard-limit-replaces-the-worker
+    title: hard_limit_replaces_the_worker
+    sourceFile: test/test_e2e.plt
+    symbol_role: test
+    granularity_reason: test-suite
+    relationships:
+      - type: executable_for
+        target: TEST-e2e-hard-limit-replaces-the-worker
+  - id: SYM-test-e2e-stops-at-the-first-failing-test
+    title: stops_at_the_first_failing_test
+    sourceFile: test/test_e2e.plt
+    symbol_role: test
+    granularity_reason: test-suite
+    relationships:
+      - type: executable_for
+        target: TEST-e2e-stops-at-the-first-failing-test
   - id: SYM-test-e2e-list-prints-mutants-without-running
     title: list_prints_mutants_without_running
     sourceFile: test/test_e2e.plt
@@ -395,20 +419,22 @@ symbols:
     title: load_config
     sourceFile: prolog/mutalog/config.pl
     symbol_role: behavioral
+    status: active
     relationships:
-      - type: implements
-        target: REQ-AUTO-CE1F43687FF92977
       - type: covered_by
         target: TEST-e2e-config-file-is-optional-and-read
+      - type: implements
+        target: REQ-config-file-is-optional
   - id: SYM-config-read-config-file
     title: read_config_file
     sourceFile: prolog/mutalog/config.pl
     symbol_role: behavioral
+    status: active
     relationships:
-      - type: implements
-        target: REQ-AUTO-CE1F43687FF92977
       - type: covered_by
         target: TEST-e2e-config-file-is-optional-and-read
+      - type: implements
+        target: REQ-config-file-is-optional
   - id: SYM-test-e2e-dry-run-records-time-and-clauses
     title: dry_run_records_time_and_clauses
     sourceFile: test/test_e2e.plt
@@ -507,15 +533,16 @@ symbols:
     title: covering_tests
     sourceFile: prolog/mutalog/run.pl
     symbol_role: behavioral
+    status: active
     relationships:
-      - type: implements
-        target: REQ-AUTO-4D6793556060D2C3
+      - type: covered_by
+        target: TEST-e2e-runs-only-covering-tests
       - type: covered_by
         target: TEST-e2e-uncovered-mutants-are-not-run
       - type: implements
-        target: REQ-AUTO-ECC62318E485FD92
-      - type: covered_by
-        target: TEST-e2e-runs-only-covering-tests
+        target: REQ-AUTO-4D6793556060D2C3
+      - type: implements
+        target: REQ-worker-runs-only-covering-tests
   - id: SYM-run-plan-mutant
     title: plan_mutant
     sourceFile: prolog/mutalog/run.pl
@@ -537,15 +564,18 @@ symbols:
     title: run_mutant_tests
     sourceFile: prolog/mutalog/worker.pl
     symbol_role: behavioral
+    status: active
     relationships:
-      - type: implements
-        target: REQ-AUTO-ECC62318E485FD92
       - type: covered_by
         target: TEST-e2e-runs-only-covering-tests
-      - type: implements
-        target: REQ-AUTO-5F23006427EE8FC8
+      - type: covered_by
+        target: TEST-e2e-stops-at-the-first-failing-test
       - type: covered_by
         target: TEST-e2e-time-limit-from-dry-run
+      - type: implements
+        target: REQ-AUTO-5F23006427EE8FC8
+      - type: implements
+        target: REQ-worker-stops-at-the-first-failing-test
   - id: SYM-test-e2e-applies-mutants-to-static-code
     title: applies_mutants_to_static_code
     sourceFile: test/test_e2e.plt
@@ -616,29 +646,36 @@ symbols:
     title: worker_call
     sourceFile: prolog/mutalog/client.pl
     symbol_role: behavioral
+    status: active
     relationships:
-      - type: implements
-        target: REQ-AUTO-A94EF4A2296AFF54
       - type: covered_by
         target: TEST-e2e-hard-limit-stops-a-swallowed-time-limit
+      - type: implements
+        target: REQ-controller-hard-limit-is-10-seconds-late
   - id: SYM-client-worker-kill
     title: worker_kill
     sourceFile: prolog/mutalog/client.pl
     symbol_role: behavioral
+    status: active
     relationships:
-      - type: implements
-        target: REQ-AUTO-A94EF4A2296AFF54
+      - type: covered_by
+        target: TEST-e2e-hard-limit-replaces-the-worker
       - type: covered_by
         target: TEST-e2e-hard-limit-stops-a-swallowed-time-limit
+      - type: implements
+        target: REQ-controller-replaces-a-late-worker
   - id: SYM-run-replace-worker
     title: replace_worker
     sourceFile: prolog/mutalog/run.pl
     symbol_role: behavioral
+    status: active
     relationships:
-      - type: implements
-        target: REQ-AUTO-A94EF4A2296AFF54
+      - type: covered_by
+        target: TEST-e2e-hard-limit-replaces-the-worker
       - type: covered_by
         target: TEST-e2e-hard-limit-stops-a-swallowed-time-limit
+      - type: implements
+        target: REQ-controller-replaces-a-late-worker
   - id: SYM-test-e2e-crash-is-isolated-in-a-worker-process
     title: crash_is_isolated_in_a_worker_process
     sourceFile: test/test_e2e.plt
@@ -653,28 +690,32 @@ symbols:
     title: worker_start
     sourceFile: prolog/mutalog/client.pl
     symbol_role: behavioral
+    status: active
     relationships:
-      - type: implements
-        target: REQ-AUTO-43894D6940BD6965
-      - type: covered_by
-        target: TEST-e2e-crash-is-isolated-in-a-worker-process
-      - type: covered_by
-        target: TEST-cert-workers-are-child-processes
-      - type: implements
-        target: REQ-AUTO-F7474BB290B90F77
       - type: covered_by
         target: TEST-cert-dry-run-runs-tests-under-coverage
       - type: covered_by
+        target: TEST-cert-workers-are-child-processes
+      - type: covered_by
+        target: TEST-e2e-crash-is-isolated-in-a-worker-process
+      - type: covered_by
         target: TEST-e2e-dry-run-records-time-and-clauses
+      - type: implements
+        target: REQ-AUTO-F7474BB290B90F77
+      - type: implements
+        target: REQ-mutants-run-in-child-processes
   - id: SYM-run-start-worker
     title: start_worker
     sourceFile: prolog/mutalog/run.pl
     symbol_role: behavioral
+    status: active
     relationships:
-      - type: implements
-        target: REQ-AUTO-43894D6940BD6965
       - type: covered_by
         target: TEST-e2e-crash-is-isolated-in-a-worker-process
+      - type: covered_by
+        target: TEST-e2e-worker-loads-the-project-once
+      - type: implements
+        target: REQ-worker-loads-the-project-once
   - id: SYM-test-e2e-crash-is-retried-on-a-fresh-worker
     title: crash_is_retried_on_a_fresh_worker
     sourceFile: test/test_e2e.plt
@@ -1166,13 +1207,14 @@ symbols:
     title: default_setting
     sourceFile: prolog/mutalog/config.pl
     symbol_role: behavioral
+    status: active
     relationships:
-      - type: implements
-        target: REQ-AUTO-CE1F43687FF92977
       - type: covered_by
         target: TEST-cert-every-config-key-is-optional
       - type: covered_by
         target: TEST-e2e-config-file-is-optional-and-read
+      - type: implements
+        target: REQ-config-keys-are-optional
   - id: SYM-run-score-status
     title: score_status
     sourceFile: prolog/mutalog/run.pl
@@ -1207,24 +1249,26 @@ symbols:
     title: defaults
     sourceFile: prolog/mutalog/config.pl
     symbol_role: behavioral
+    status: active
     relationships:
-      - type: implements
-        target: REQ-AUTO-CE1F43687FF92977
-      - type: covered_by
-        target: TEST-e2e-config-file-is-optional-and-read
       - type: covered_by
         target: TEST-cert-every-config-key-is-optional
+      - type: covered_by
+        target: TEST-e2e-config-file-is-optional-and-read
+      - type: implements
+        target: REQ-config-keys-are-optional
   - id: SYM-config-known-key
     title: known_key
     sourceFile: prolog/mutalog/config.pl
     symbol_role: behavioral
+    status: active
     relationships:
-      - type: implements
-        target: REQ-AUTO-CE1F43687FF92977
-      - type: covered_by
-        target: TEST-e2e-config-file-is-optional-and-read
       - type: covered_by
         target: TEST-cert-every-config-key-is-optional
+      - type: covered_by
+        target: TEST-e2e-config-file-is-optional-and-read
+      - type: implements
+        target: REQ-config-keys-are-optional
   - id: SYM-coverage-run-test
     title: run_test
     sourceFile: prolog/mutalog/coverage.pl
@@ -1383,13 +1427,14 @@ symbols:
     title: hard_limit_margin
     sourceFile: prolog/mutalog/run.pl
     symbol_role: behavioral
+    status: active
     relationships:
-      - type: implements
-        target: REQ-AUTO-A94EF4A2296AFF54
       - type: covered_by
         target: TEST-cert-hard-limit-is-ten-seconds-late
       - type: covered_by
         target: TEST-e2e-hard-limit-stops-a-swallowed-time-limit
+      - type: implements
+        target: REQ-controller-hard-limit-is-10-seconds-late
   - id: SYM-proof-report-schema
     title: main
     sourceFile: proof/report_schema.pl
@@ -1440,11 +1485,12 @@ symbols:
     title: try_mutant/9
     sourceFile: prolog/mutalog/run.pl
     symbol_role: behavioral
+    status: active
     relationships:
-      - type: implements
-        target: REQ-AUTO-A94EF4A2296AFF54
       - type: covered_by
         target: TEST-e2e-hard-limit-stops-a-swallowed-time-limit
+      - type: implements
+        target: REQ-controller-hard-limit-is-10-seconds-late
   - id: SYM-operators-mutalog-mutate-cut-insert
     title: mutalog:mutate(cut_insert
     status: active
@@ -1459,3 +1505,16 @@ symbols:
         target: TEST-e2e-operator-cut
       - type: implements
         target: REQ-operator-cut-insert
+  - id: SYM-run-recycle
+    title: recycle
+    status: active
+    sourceFile: prolog/mutalog/run.pl
+    symbol_role: behavioral
+    origin:
+      kind: agent
+      recorded_at: 2027-01-01T09:58:31.831Z
+    relationships:
+      - type: covered_by
+        target: TEST-e2e-worker-loads-the-project-once
+      - type: implements
+        target: REQ-worker-loads-the-project-once

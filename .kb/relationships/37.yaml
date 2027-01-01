@@ -1,0 +1,15 @@
+relationships:
+  - id: rel-af30a41d3885
+    type: assumes
+    from: SCEN-refuse-a-late-worker-is-not-replaced
+    to: FACT-NEG-late-worker-not-replaced
+    created_at: "2027-01-01T09:57:18.793Z"
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+  - type: verified_by
+    from: SCEN-refuse-a-late-worker-is-not-replaced
+    to: TEST-e2e-hard-limit-replaces-the-worker
+    created_at: 2027-01-01T09:57:18.793Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-faac5530f820

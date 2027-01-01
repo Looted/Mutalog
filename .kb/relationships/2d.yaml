@@ -13,3 +13,17 @@ relationships:
     created_by: kibi/upsert
     source: mcp://kibi/upsert
     id: rel-5062ab948917
+  - type: verified_by
+    from: SCEN-every-config-key-is-optional
+    to: TEST-cert-every-config-key-is-optional
+    created_at: 2027-01-01T09:54:47.027Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-c29df9a1da43
+  - type: verified_by
+    from: SCEN-every-config-key-is-optional
+    to: TEST-e2e-config-file-is-optional-and-read
+    created_at: 2027-01-01T09:54:47.040Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-4f521a75e31c

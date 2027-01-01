@@ -1,0 +1,36 @@
+relationships:
+  - id: rel-608108b28fa9
+    type: supersedes
+    from: REQ-worker-stops-at-the-first-failing-test
+    to: REQ-AUTO-ECC62318E485FD92
+    created_at: "2027-01-01T09:55:54.952Z"
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+  - type: constrains
+    from: REQ-worker-stops-at-the-first-failing-test
+    to: FACT-SUBJECT-worker-mutant-tests
+    created_at: 2027-01-01T09:55:54.953Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-07e585f4eae8
+  - type: specified_by
+    from: REQ-worker-stops-at-the-first-failing-test
+    to: SCEN-a-mutant-stops-at-its-first-failing-test
+    created_at: 2027-01-01T09:55:54.964Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-d969be137f0b
+  - type: specified_by
+    from: REQ-worker-stops-at-the-first-failing-test
+    to: SCEN-refuse-a-mutant-runs-its-remaining-tests-after-one-fails
+    created_at: 2027-01-01T09:55:54.967Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-e15a31059178
+  - type: requires_property
+    from: REQ-worker-stops-at-the-first-failing-test
+    to: FACT-PROP-worker-stops-at-first-failure
+    created_at: 2027-01-01T09:55:54.970Z
+    created_by: kibi/upsert
+    source: mcp://kibi/upsert
+    id: rel-98cb98ccc669

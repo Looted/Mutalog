@@ -385,6 +385,29 @@ test(runs_only_covering_tests) :-
     msort(M.coveredBy, Covered),
     assertion(Covered == ["calc:sum"]).
 
+%   Two tests cover the mutated clause and both fail on the mutant.
+%   Each appends to its own log, so the logs show that the worker ran
+%   one of them and stopped.
+
+test(stops_at_the_first_failing_test) :-
+    new_dir(Dir),
+    directory_file_path(Dir, 'a.log', LogA),
+    directory_file_path(Dir, 'b.log', LogB),
+    write_in(Dir, 'src/p.pl', ":- module(p, [p/2]).\np(X, Y) :- Y is X + 1.\n"),
+    format(string(Test),
+           ":- use_module('../src/p').\n:- begin_tests(p).\ntest(a) :- setup_call_cleanup(open(~q, append, S), format(S, \"a~~n\", []), close(S)), p(1, 2).\ntest(b) :- setup_call_cleanup(open(~q, append, S), format(S, \"b~~n\", []), close(S)), p(2, 3).\n:- end_tests(p).\n",
+           [LogA, LogB]),
+    write_in(Dir, 'test/p.plt', Test),
+    write_in(Dir, 'mutalog.config.pl', "mutate([\"src/*.pl\"]).\nconcurrency(1).\n"),
+    mutalog(Dir, [run, '--reporters', json, '--only', 'src/p.pl:2:17:arith:1'], 0, _),
+    json_report(Dir, R),
+    R.files.'src/p.pl'.mutants = [M],
+    assertion(M.status == "Killed"),
+    lines(LogA, LA), length(LA, NA),
+    lines(LogB, LB), length(LB, NB),
+    % The dry run ran each test once; the mutant ran exactly one more.
+    assertion(NA + NB =:= 3).
+
 %   The example project's modules are static and never declared
 %   dynamic, so a mutant can only be applied by reloading the file.
 
@@ -428,6 +451,20 @@ test(hard_limit_stops_a_swallowed_time_limit) :-
     assertion(M.status == "Timeout"),
     assertion(T1 - T0 < 40).
 
+%   Two mutants that swallow the time limit, with one worker: the
+%   controller must replace the worker it gave up on, or the second
+%   mutant could not run.
+
+test(hard_limit_replaces_the_worker) :-
+    project(Dir, ":- module(p, [p/1, q/1]).\np(N) :- catch(cp(N), _, cp(N)).\nq(N) :- catch(cq(N), _, cq(N)).\ncp(0) :- !.\ncp(N) :- M is N - 1, cp(M).\ncq(0) :- !.\ncq(N) :- M is N - 1, cq(M).\n",
+            ":- use_module('../src/p').\n:- begin_tests(s).\ntest(p) :- p(3).\ntest(q) :- q(3).\n:- end_tests(s).\n",
+            "mutate([\"src/*.pl\"]).\ntests([\"test/*.plt\"]).\noperators([arith]).\ntimeout_ms(200).\nconcurrency(1).\nretries(0).\n"),
+    mutalog(Dir, [run, '--reporters', json], 0, _),
+    json_report(Dir, R),
+    get_dict('src/p.pl', R.files, F),
+    assertion(F.mutants = [_, _]),
+    forall(member(M, F.mutants), assertion(M.status == "Timeout")).
+
 %   A mutant that halts its worker: each attempt appends to a log, so
 %   the log shows the retries, and the run still finishes.
 
@@ -463,6 +500,26 @@ test(crash_is_isolated_in_a_worker_process) :-
     assertion(Other.status == "Survived"),
     length(F.mutants, N),
     assertion(N >= 2).
+
+%   The test file logs each time it is loaded. One worker runs every
+%   mutant, so the project is loaded once per dry-run test and once
+%   for the worker, however many mutants there are.
+
+test(worker_loads_the_project_once) :-
+    new_dir(Dir),
+    directory_file_path(Dir, 'loads.log', Log),
+    write_in(Dir, 'src/p.pl', ":- module(p, [p/2]).\np(X, Y) :- Y is X + 1, Y > 0.\n"),
+    format(string(Test),
+           ":- use_module('../src/p').\n:- initialization(setup_call_cleanup(open(~q, append, S), format(S, \"load~~n\", []), close(S))).\n:- begin_tests(p).\ntest(p) :- p(1, Y), Y =:= 2.\n:- end_tests(p).\n",
+           [Log]),
+    write_in(Dir, 'test/p.plt', Test),
+    write_in(Dir, 'mutalog.config.pl', "mutate([\"src/*.pl\"]).\nconcurrency(1).\n"),
+    mutalog(Dir, [run, '--reporters', json], _, _),
+    json_report(Dir, R),
+    length(R.files.'src/p.pl'.mutants, N),
+    assertion(N >= 3),
+    lines(Log, LoadLines), length(LoadLines, Loads),
+    assertion(Loads =:= 2).
 
 test(crash_is_retried_on_a_fresh_worker) :-
     crash_attempts(0, A0, _),

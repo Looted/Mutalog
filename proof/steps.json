@@ -703,5 +703,35 @@
         "e2e:pack_needs_only_swi_prolog"
       ]
     ]
+  },
+  {
+    "test_id": "TEST-e2e-stops-at-the-first-failing-test",
+    "steps": [
+      [
+        "swipl",
+        "test/run.pl",
+        "e2e:stops_at_the_first_failing_test"
+      ]
+    ]
+  },
+  {
+    "test_id": "TEST-e2e-hard-limit-replaces-the-worker",
+    "steps": [
+      [
+        "swipl",
+        "test/run.pl",
+        "e2e:hard_limit_replaces_the_worker"
+      ]
+    ]
+  },
+  {
+    "test_id": "TEST-e2e-worker-loads-the-project-once",
+    "steps": [
+      [
+        "swipl",
+        "test/run.pl",
+        "e2e:worker_loads_the_project_once"
+      ]
+    ]
   }
 ]

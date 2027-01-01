@@ -15,7 +15,7 @@ proof_contract:
     - symbol_id: SYM-run-hard-limit-margin
       export: hard_limit_margin/1
   proves:
-    - CLAIM-9689B01275D74ACA
+    - CLAIM-DAEED58C4447BF99
 origin:
   kind: agent
   recorded_at: '2026-11-02T14:28:35.214Z'

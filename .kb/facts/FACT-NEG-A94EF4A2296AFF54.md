@@ -1,6 +1,6 @@
 ---
 title: Code that swallows the time limit keeps its worker past the hard limit
-status: active
+status: deprecated
 fact_kind: property_value
 subject_key: runner.controller
 property_key: enforce_a_hard_limit_10_seconds_after_the_worker_time_limit_and_replace_a_worker_that_misses_it

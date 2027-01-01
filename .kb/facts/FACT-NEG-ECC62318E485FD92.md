@@ -1,6 +1,6 @@
 ---
 title: A mutant runs tests that never entered the mutated clause
-status: active
+status: deprecated
 fact_kind: property_value
 subject_key: runner.worker
 property_key: run_only_the_tests_that_entered_the_mutated_clause_and_stop_at_the_first_failure

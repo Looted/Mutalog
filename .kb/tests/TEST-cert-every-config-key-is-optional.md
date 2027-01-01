@@ -16,7 +16,7 @@ proof_contract:
     arg: 1
     export: default_setting/2
   proves:
-    - CLAIM-7E601561E9998F9C
+    - CLAIM-A670F373FF8DFA0B
 origin:
   kind: agent
   recorded_at: '2026-11-02T12:15:33.586Z'
